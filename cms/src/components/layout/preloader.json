@@ -1,0 +1,18 @@
+{
+  "collectionName": "components_layout_preloader",
+  "info": {
+    "displayName": "Preloader",
+    "icon": "clock"
+  },
+  "options": {},
+  "attributes": {
+    "enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "durationMs": {
+      "type": "integer",
+      "default": 1400
+    }
+  }
+}

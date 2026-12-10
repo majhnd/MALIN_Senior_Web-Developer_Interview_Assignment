@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_shared_text_line",
+  "info": {
+    "displayName": "Text line",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "text": {
+      "type": "string",
+      "required": true
+    },
+    "textMobile": {
+      "type": "string"
+    }
+  }
+}

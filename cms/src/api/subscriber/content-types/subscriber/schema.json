@@ -1,0 +1,30 @@
+{
+  "kind": "collectionType",
+  "collectionName": "subscribers",
+  "info": {
+    "singularName": "subscriber",
+    "pluralName": "subscribers",
+    "displayName": "Subscriber",
+    "description": "Emails collected by the Stay ahead form"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "email": {
+      "type": "email",
+      "required": true,
+      "unique": true
+    },
+    "source": {
+      "type": "string",
+      "default": "stay-ahead-popup"
+    },
+    "userAgent": {
+      "type": "string"
+    },
+    "consentAt": {
+      "type": "datetime"
+    }
+  }
+}

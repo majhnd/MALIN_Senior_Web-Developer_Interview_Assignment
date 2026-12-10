@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_layout_header",
+  "info": {
+    "displayName": "Header",
+    "icon": "apps"
+  },
+  "options": {},
+  "attributes": {
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "logoAlt": {
+      "type": "string",
+      "required": true,
+      "default": "NŌTA"
+    },
+    "navLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.nav-link"
+    },
+    "orderButton": {
+      "type": "component",
+      "repeatable": false,
+      "component": "layout.order-button"
+    }
+  }
+}

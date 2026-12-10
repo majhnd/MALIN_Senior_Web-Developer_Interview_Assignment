@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_shared_color_variant",
+  "info": {
+    "displayName": "Colour variant",
+    "icon": "paint"
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "tagline": {
+      "type": "string",
+      "required": true
+    },
+    "swatchHex": {
+      "type": "string",
+      "required": true,
+      "regex": "^#[0-9a-fA-F]{6}$"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    }
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "collectionName": "components_sections_inside_box",
+  "info": {
+    "displayName": "Inside the box",
+    "icon": "cube"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.box-item"
+    }
+  }
+}

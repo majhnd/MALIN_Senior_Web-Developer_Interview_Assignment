@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_sections_specifications",
+  "info": {
+    "displayName": "Specifications",
+    "icon": "bulletList"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "productName": {
+      "type": "string",
+      "required": true
+    },
+    "groups": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.spec-group"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    }
+  }
+}

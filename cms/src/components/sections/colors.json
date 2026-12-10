@@ -1,0 +1,22 @@
+{
+  "collectionName": "components_sections_colors",
+  "info": {
+    "displayName": "Colours",
+    "icon": "paint"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "variants": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.color-variant"
+    }
+  }
+}

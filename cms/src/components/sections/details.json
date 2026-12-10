@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_sections_details",
+  "info": {
+    "displayName": "Pen details",
+    "icon": "search"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string"
+    },
+    "description": {
+      "type": "text"
+    },
+    "callouts": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.callout"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "videos"
+      ]
+    }
+  }
+}

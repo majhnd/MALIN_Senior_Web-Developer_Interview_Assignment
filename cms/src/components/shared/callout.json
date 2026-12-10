@@ -1,0 +1,14 @@
+{
+  "collectionName": "components_shared_callout",
+  "info": {
+    "displayName": "Callout",
+    "icon": "message"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    }
+  }
+}

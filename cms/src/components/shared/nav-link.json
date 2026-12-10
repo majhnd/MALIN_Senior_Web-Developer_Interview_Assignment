@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_nav_link",
+  "info": {
+    "displayName": "Nav link",
+    "icon": "arrow-right"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "anchor": {
+      "type": "string",
+      "required": true,
+      "regex": "^[a-z0-9-]+$"
+    }
+  }
+}

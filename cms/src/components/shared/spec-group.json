@@ -1,0 +1,19 @@
+{
+  "collectionName": "components_shared_spec_group",
+  "info": {
+    "displayName": "Specification group",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "items": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.text-line"
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "collectionName": "components_sections_manifesto",
+  "info": {
+    "displayName": "Manifesto",
+    "icon": "quote"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string"
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    }
+  }
+}

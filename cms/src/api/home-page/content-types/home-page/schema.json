@@ -1,0 +1,54 @@
+{
+  "kind": "singleType",
+  "collectionName": "home_pages",
+  "info": {
+    "singularName": "home-page",
+    "pluralName": "home-pages",
+    "displayName": "Home page",
+    "description": "Everything shown on the landing page"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "attributes": {
+    "seo": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.seo"
+    },
+    "header": {
+      "type": "component",
+      "repeatable": false,
+      "component": "layout.header"
+    },
+    "preloader": {
+      "type": "component",
+      "repeatable": false,
+      "component": "layout.preloader"
+    },
+    "sections": {
+      "type": "dynamiczone",
+      "components": [
+        "sections.hero",
+        "sections.specifications",
+        "sections.manifesto",
+        "sections.audience",
+        "sections.feature-scenes",
+        "sections.inside-box",
+        "sections.details",
+        "sections.colors",
+        "sections.about"
+      ]
+    },
+    "signupPopup": {
+      "type": "component",
+      "repeatable": false,
+      "component": "layout.signup-popup"
+    },
+    "footer": {
+      "type": "component",
+      "repeatable": false,
+      "component": "layout.footer"
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "collectionName": "components_layout_order_button",
+  "info": {
+    "displayName": "Order button",
+    "icon": "shoppingCart"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "productName": {
+      "type": "string",
+      "required": true
+    },
+    "price": {
+      "type": "decimal",
+      "required": true
+    },
+    "currency": {
+      "type": "string",
+      "required": true,
+      "default": "USD"
+    },
+    "currencySymbol": {
+      "type": "string",
+      "required": true,
+      "default": "$"
+    }
+  }
+}

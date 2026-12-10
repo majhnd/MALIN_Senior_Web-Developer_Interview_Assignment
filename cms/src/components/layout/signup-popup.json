@@ -1,0 +1,53 @@
+{
+  "collectionName": "components_layout_signup_popup",
+  "info": {
+    "displayName": "Sign-up popup",
+    "icon": "envelop"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "subtitle": {
+      "type": "text",
+      "required": true
+    },
+    "emailPlaceholder": {
+      "type": "string",
+      "required": true,
+      "default": "E-mail"
+    },
+    "buttonLabel": {
+      "type": "string",
+      "required": true
+    },
+    "requiredMessage": {
+      "type": "string",
+      "required": true
+    },
+    "invalidMessage": {
+      "type": "string",
+      "required": true
+    },
+    "successMessage": {
+      "type": "string",
+      "required": true
+    },
+    "errorMessage": {
+      "type": "string",
+      "required": true
+    },
+    "closeLabel": {
+      "type": "string",
+      "required": true,
+      "default": "Close"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    }
+  }
+}

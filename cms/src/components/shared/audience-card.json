@@ -1,0 +1,23 @@
+{
+  "collectionName": "components_shared_audience_card",
+  "info": {
+    "displayName": "Audience card",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "text": {
+      "type": "text",
+      "required": true
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    }
+  }
+}

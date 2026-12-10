@@ -1,0 +1,29 @@
+{
+  "collectionName": "components_sections_audience",
+  "info": {
+    "displayName": "Who it's for",
+    "icon": "user"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string",
+      "required": true
+    },
+    "introPrimary": {
+      "type": "text",
+      "required": true
+    },
+    "introSecondary": {
+      "type": "text"
+    },
+    "cards": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.audience-card"
+    }
+  }
+}
