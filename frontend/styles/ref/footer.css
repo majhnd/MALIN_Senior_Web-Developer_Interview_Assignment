@@ -1,0 +1,130 @@
+/* footer, converted from the original design.css */
+.footer-text { font-weight: 600; font-size: 2.42vw; line-height: 115%; letter-spacing: -0.06em; }
+.footer-title { font-weight: 600; font-size: 1.41vw; letter-spacing: -0.04em; }
+.footer-link--white { font-weight: 600; font-size: 1.61vw; line-height: 100%; letter-spacing: -0.04em; color: rgba(255, 255, 255, 1); text-decoration: none; transition-property: all; transition-duration: 200ms; transition-delay: 0ms; transition-timing-function: ease; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 1px; border-left-width: 0px; border-bottom-style: solid; border-bottom-color: rgba(255, 255, 255, 0); }
+.footer-link--white:hover { border-bottom-color: rgba(255, 255, 255, 1); }
+.footer-link--gray { font-weight: 600; font-size: 1.61vw; line-height: 100%; letter-spacing: -0.04em; color: rgba(102, 102, 102, 1); text-decoration: none; transition-property: all; transition-duration: 200ms; transition-delay: 0ms; transition-timing-function: ease; border-bottom-color: rgba(102, 102, 102, 0); border-bottom-width: 1px; border-bottom-style: solid; }
+.footer-link--gray:hover { border-bottom-color: rgba(102, 102, 102, 1); }
+.footer__info-wrapper { display: flex; }
+.footer__year { display: flex; flex-direction: column; row-gap: 1.51vw; align-items: flex-end; }
+.footer__menu { display: flex; flex-direction: column; row-gap: 1.51vw; }
+.footer__description { max-width: 39.31vw; }
+.footer__link-wrapper { padding-left: 0px; padding-right: 0px; padding-top: 0px; padding-bottom: 0px; display: flex; cursor: pointer; width: fit-content; }
+.footer__links { display: flex; flex-direction: column; row-gap: 0.5vw; align-items: flex-start; }
+.footer__content-top { display: flex; }
+.footer__content { display: flex; flex-direction: column; padding-top: 4.03vw; padding-bottom: 2.02vw; justify-content: space-between; height: 31.35vw; }
+.footer__content-bottom { display: flex; align-items: flex-end; flex-direction: row; }
+.footer__copyright { width: 100%; }
+.footer__team-wrapper { display: flex; align-items: flex-end; justify-content: space-between; }
+.footer__team { display: flex; flex-direction: column; row-gap: 0.5vw; width: 50%; }
+.footer__team-icon { width: 0.6vw; height: 0.6vw; }
+.footer { position: sticky; bottom: -0.1vw; }
+.footer__year-text { font-weight: 600; font-size: 1.61vw; line-height: 100%; letter-spacing: -0.04em; color: rgba(255, 255, 255, 1); text-decoration: none; transition-property: all; transition-duration: 200ms; transition-delay: 0ms; transition-timing-function: ease; border-top-width: 0px; border-right-width: 0px; border-bottom-width: 1px; border-left-width: 0px; border-bottom-style: solid; border-bottom-color: rgba(255, 255, 255, 0); }
+.footer__design-team { width: auto; display: flex; column-gap: 0.5vw; }
+.footer__links--static { display: none; flex-direction: column; row-gap: 0.5vw; align-items: flex-start; }
+[data-el="footer-text-2"] { display: none; }
+@media (min-width: 1920px) {
+  .footer-text { font-size: 1.25vw; }
+  .footer-title { font-size: 0.73vw; }
+  .footer-link--white { font-size: 0.83vw; }
+  .footer-link--gray { font-size: 0.83vw; }
+  .footer__year-text { font-size: 0.83vw; }
+  .footer__content { padding-top: 4.17vw; padding-bottom: 2.08vw; height: 22.66vw; }
+  .footer__description { max-width: 20.31vw; }
+  .footer__menu { row-gap: 0.78vw; }
+  .footer__links { row-gap: 0.26vw; }
+  .footer__year { row-gap: 0.78vw; }
+  .footer__team { column-gap: 0.52vw; }
+  .footer__team-icon { width: 0.26vw; height: 0.26vw; }
+  .footer__content-top { justify-content: space-evenly; }
+  .footer__description-wrapper { width: 100%; max-width: 22.86vw; margin-right: 26.09vw; }
+  .footer__copyright { max-width: 22.86vw; margin-right: 26.09vw; }
+  .footer__design-team { column-gap: 0.26vw; }
+  .footer__links--static { row-gap: 0.26vw; }
+}
+@media (min-width: 1440px) {
+  .footer-text { font-size: 1.67vw; }
+  .footer-title { font-size: 0.97vw; line-height: 100%; }
+  .footer-link--white { font-size: 1.11vw; }
+  .footer-link--gray { font-size: 1.11vw; }
+  .footer__year-text { font-size: 1.11vw; }
+  .footer__description { max-width: 27.08vw; }
+  .footer__content { padding-top: 5.56vw; padding-bottom: 2.78vw; height: 25.69vw; }
+  .footer__team { flex-direction: row; row-gap: 0vw; align-items: center; column-gap: 0.69vw; }
+  .footer__link-wrapper { width: auto; }
+  .footer__team-icon { width: 0.42vw; height: 0.42vw; }
+  .footer__menu { row-gap: 1.04vw; }
+  .footer__year { row-gap: 1.04vw; }
+  .footer__links { row-gap: 0.35vw; }
+  .footer__design-team { column-gap: 0.35vw; }
+  .footer__links--static { row-gap: 0.35vw; }
+}
+@media (max-width: 991px) {
+  .footer-text { font-size: 2.6vw; line-height: 120%; }
+  .footer-title { font-size: 1.82vw; line-height: 100%; }
+  .footer-link--white { font-size: 2.08vw; -webkit-text-stroke-color: rgba(13, 112, 255, 0); }
+  .footer-link--gray { font-size: 2.08vw; }
+  .footer-stroke { display: flex; column-gap: 1.3vw; align-items: center; }
+  .footer-designed { display: flex; column-gap: 0.65vw; }
+  .footer__year-text { font-size: 2.08vw; }
+  .footer__content { height: 45.18vw; padding-top: 2.08vw; padding-bottom: 2.08vw; }
+  .footer__team-wrapper { flex-direction: column; align-items: flex-start; row-gap: 1.3vw; }
+  .footer__team { flex-direction: row; align-items: center; width: auto; row-gap: 0vw; column-gap: 1.3vw; }
+  .footer__link-wrapper { width: auto; color: rgba(255, 255, 255, 1); border-bottom-width: 0px; border-bottom-style: none; }
+  .footer__team-icon { width: 0.78vw; height: 0.78vw; }
+  .footer__menu { row-gap: 1.95vw; }
+  .footer__year { row-gap: 1.95vw; }
+  .footer__links { row-gap: 0.65vw; display: none; }
+  .footer__content-top { column-gap: 2.08vw; }
+  .footer__content-bottom { column-gap: 2.08vw; }
+  .footer__description { max-width: 36.2vw; }
+  .footer__design-team { column-gap: 0.65vw; }
+  .footer__links--static { row-gap: 0.65vw; display: flex; }
+  [data-el="footer-title"] { grid-row-start: 2; grid-row-end: 3; grid-column-start: 1; grid-column-end: 2; }
+  [data-el="footer-stroke"] { grid-row-start: 2; grid-row-end: 3; grid-column-start: 2; grid-column-end: 3; }
+  [data-el="footer-designed"] { grid-row-start: 3; grid-row-end: 4; grid-column-start: 2; grid-column-end: 2; }
+}
+@media (max-width: 767px) {
+  .footer-text { font-size: 3.75vw; }
+  .footer-title { font-size: 2.92vw; }
+  .footer-link--white { font-size: 3.13vw; }
+  .footer-link--gray { font-size: 3.13vw; }
+  .footer-stroke { flex-direction: column; align-items: flex-start; row-gap: 0.73vh; }
+  .footer-designed { column-gap: 1.04vw; display: inline-flex; flex-direction: column; row-gap: 0.73vh; }
+  .footer__year-text { font-size: 3.13vw; }
+  .footer__content-top { flex-direction: column; column-gap: 0vw; row-gap: 6.67vw; }
+  .footer__content { height: 91.04vw; padding-top: 3.33vw; padding-bottom: 3.33vw; }
+  .footer__description { max-width: none; }
+  .footer__content-bottom { column-gap: 3.33vw; align-items: flex-start; }
+  .footer__team { flex-direction: column; align-items: flex-start; column-gap: 0vw; row-gap: 1.04vw; }
+  .footer__team-wrapper { row-gap: 3.33vw; }
+  .footer__team-icon { width: 1.25vw; height: 1.25vw; }
+  .footer__links { row-gap: 2.08vw; }
+  .footer__menu { row-gap: 3.33vw; }
+  .footer__year { row-gap: 3.33vw; }
+  .footer__design-team { flex-direction: column; row-gap: 0.63vw; }
+  .footer__links--static { row-gap: 2.08vw; }
+  [data-el="footer-title"] { margin-left: 0vw; grid-row-start: 1; grid-row-end: 2; }
+  [data-el="footer-stroke"] { grid-row-start: 1; grid-row-end: 2; }
+  [data-el="footer-text"] { display: none; }
+  [data-el="footer-text-2"] { display: block; }
+}
+@media (max-width: 479px) {
+  .footer-text { font-size: 5.63vw; }
+  .footer-title { font-size: 4.38vw; }
+  .footer-link--white { font-size: 4.38vw; }
+  .footer-link--gray { font-size: 4.38vw; }
+  .footer-stroke { row-gap: 2.5vw; }
+  .footer__year-text { font-size: 4.38vw; }
+  .footer__content { height: 142.19vw; padding-top: 5vw; padding-bottom: 5vw; }
+  .footer__content-top { row-gap: 10vw; }
+  .footer__menu { row-gap: 5vw; }
+  .footer__year { row-gap: 5vw; }
+  .footer__links { row-gap: 3.13vw; }
+  .footer__content-bottom { column-gap: 5vw; }
+  .footer__team { row-gap: 1.56vw; }
+  .footer__team-wrapper { row-gap: 5vw; }
+  .footer__team-icon { width: 1.88vw; height: 1.88vw; }
+  .footer__design-team { row-gap: 0.94vw; }
+  .footer__links--static { row-gap: 3.13vw; }
+}

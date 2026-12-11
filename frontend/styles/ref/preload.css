@@ -1,0 +1,9 @@
+/* preload, converted from the original design.css */
+.preload { position: absolute; top: 0px; left: 0px; right: 0px; z-index: 110; pointer-events: none; height: 100vh; bottom: 0px; overflow-x: visible; overflow-y: visible; }
+.preload__wrapper { height: 100vh; display: flex; justify-content: center; align-items: center; }
+@media (max-width: 991px) {
+  .preload { display: none; }
+}
+@media screen and (not (max-width: 991px)) {
+  [data-el="preload"] { opacity: 1; }
+}

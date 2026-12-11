@@ -1,0 +1,23 @@
+/* taptop element defaults */
+.section { width: 100%; display: block; position: relative; }
+.container { width: 100%; max-width: 960px; margin: 0 auto; position: relative; }
+.div { width: 100%; position: relative; }
+.text { vertical-align: top; margin: 0; display: inline-flex; position: relative; }
+.link { color: inherit; cursor: pointer; display: inline-flex; }
+.link-block { color: inherit; text-decoration: none; display: inline-flex; cursor: pointer; }
+.image { vertical-align: top; width: 100px; height: 100px; display: inline-flex; position: relative; overflow: hidden; }
+.image__img { object-fit: cover; width: 100%; height: 100%; display: block; }
+.image picture { display: contents; }
+.svg-icon { justify-content: center; align-items: center; width: 32px; height: 32px; display: inline-flex; position: relative; overflow: hidden; }
+.svg-icon svg { width: 100%; height: 100%; }
+.video { outline-style: none; width: 480px; height: 270px; display: block; object-fit: cover; }
+.list { margin: 0; padding: 0; list-style: none; }
+
+.pop-up { z-index: 11; justify-content: center; align-items: center; width: 100vw; height: 100vh; display: none; position: fixed; top: 0; left: 0; }
+.pop-up.is-open { display: flex; }
+.pop-up__overlay { background-image: linear-gradient(rgba(0, 0, 0, .5), rgba(0, 0, 0, .5)); position: absolute; inset: 0; }
+.pop-up__content { background-image: linear-gradient(#fff, #fff); border: 1px solid #eee; border-radius: 5px; min-width: 450px; max-width: 100vw; min-height: 350px; max-height: 100vh; position: relative; overflow-y: auto; box-shadow: 0 4px 20px rgba(0, 0, 0, .3); }
+.pop-up__inside-close-button { cursor: pointer; background: transparent center / auto no-repeat; border: 0; padding: 0; justify-content: center; align-items: center; min-width: 30px; min-height: 30px; display: flex; position: absolute; top: 15px; right: 15px; }
+
+.form__input { cursor: text; background-color: transparent; border: 1px solid #eee; border-radius: 3px; flex-shrink: 1; width: 100%; height: 35px; padding-left: 10px; padding-right: 10px; display: block; font: inherit; color: inherit; outline: none; }
+.submit_button { cursor: pointer; vertical-align: top; color: #fff; border: 0; border-radius: 3px; justify-content: center; align-items: center; padding: 9px 18px; text-decoration: none; display: flex; position: relative; font: inherit; }

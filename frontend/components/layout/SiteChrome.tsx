@@ -1,20 +1,26 @@
 import type { HomePage } from '@/lib/types';
+import { UiProvider } from '@/lib/client/ui-context';
+import { Header } from './Header';
+import { MobileMenu } from './MobileMenu';
+import { Preloader } from './Preloader';
+import { SmoothScroll } from './SmoothScroll';
+import { MotionEngine } from '@/components/motion/MotionEngine';
+import { ScrambleText } from '@/components/motion/ScrambleText';
 
 export function SiteChrome({ home, children }: { home: HomePage; children: React.ReactNode }) {
+  const preload = home.preloader?.enabled ? home.preloader.durationMs : 0;
   return (
-    <>
-      <header>
-        <nav aria-label="Main">
-          {home.header.navLinks.map((l) => (
-            <a key={l.anchor} href={`#${l.anchor}`}>{l.label}</a>
-          ))}
-        </nav>
-      </header>
-      <main>{children}</main>
-      <footer>
-        <p>{home.footer.statement}</p>
-        <p>{home.footer.copyright}</p>
-      </footer>
-    </>
+    <UiProvider>
+      <div className="root root--primary" id="top">
+        <MobileMenu header={home.header} footer={home.footer} />
+        <Header data={home.header} />
+        {preload > 0 && <Preloader durationMs={preload} />}
+        <main>{children}</main>
+        <footer className="footer-placeholder" />
+      </div>
+      <SmoothScroll lockMs={preload ? preload + 1200 : 0} />
+      <MotionEngine />
+      <ScrambleText />
+    </UiProvider>
   );
 }
