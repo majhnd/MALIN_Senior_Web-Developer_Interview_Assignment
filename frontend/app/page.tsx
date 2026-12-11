@@ -1,95 +1,64 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import type { Metadata } from 'next';
+import { getHomePage } from '@/lib/strapi';
+import { SITE_URL } from '@/lib/site';
+import { buildJsonLd } from '@/lib/jsonld';
+import { SectionRenderer } from '@/components/SectionRenderer';
+import { SiteChrome } from '@/components/layout/SiteChrome';
 
-export default function Home() {
-  return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+// fallback, publish revalidates straight away
+export const revalidate = 300;
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
+export async function generateMetadata(): Promise<Metadata> {
+  const home = await getHomePage();
+  const seo = home?.seo;
+  if (!seo) return { title: 'NŌTA' };
+  const canonical = seo.canonicalUrl || `${SITE_URL}/`;
+  const og = seo.ogImage;
+  return {
+    metadataBase: new URL(SITE_URL),
+    title: seo.metaTitle,
+    description: seo.metaDescription,
+    keywords: seo.keywords?.split(',').map((k) => k.trim()).filter(Boolean),
+    alternates: { canonical },
+    robots: seo.allowIndexing ? { index: true, follow: true } : { index: false, follow: false },
+    openGraph: {
+      type: 'website',
+      url: canonical,
+      title: seo.metaTitle,
+      description: seo.metaDescription,
+      siteName: home.header?.logoAlt || 'NŌTA',
+      images: og ? [{ url: og.url, width: og.width ?? undefined, height: og.height ?? undefined, alt: seo.metaTitle }] : [],
+    },
+    twitter: {
+      card: og ? 'summary_large_image' : 'summary',
+      title: seo.metaTitle,
+      description: seo.metaDescription,
+      images: og ? [og.url] : [],
+    },
+  };
+}
+
+export default async function HomePage() {
+  const home = await getHomePage();
+
+  if (!home) {
+    return (
+      <main className="empty-state">
+        <p>Content is being prepared. Please check back shortly.</p>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+    );
+  }
+
+  return (
+    <>
+      <script
+        type="application/ld+json"
+        // escape < so cms text can't close the script tag
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(home)).replace(/</g, '\\u003c') }}
+      />
+      <SiteChrome home={home}>
+        <SectionRenderer sections={home.sections} />
+      </SiteChrome>
+    </>
   );
 }
