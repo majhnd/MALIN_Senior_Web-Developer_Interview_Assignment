@@ -12,7 +12,9 @@
     },
     "durationMs": {
       "type": "integer",
-      "default": 1400
+      "default": 1400,
+      "min": 0,
+      "max": 5000
     }
   }
 }

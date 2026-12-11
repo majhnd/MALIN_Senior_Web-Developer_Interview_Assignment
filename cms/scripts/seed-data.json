@@ -1,0 +1,325 @@
+{
+  "$comment": "Initial homepage content. Strings starting with '@' are media: '@/d/x.jpg' is downloaded from ASSET_ORIGIN, '@local:x' is read from scripts/seed-assets/. Newlines in text fields become line breaks on the site.",
+  "seo": {
+    "metaTitle": "NŌTA | Writing Infrastructure for Modern Thinking",
+    "metaDescription": "NŌTA is a smart writing system that combines a precision smart pen, intelligent paper, and real-time digital sync. Designed for people who think better by hand, it captures handwriting instantly, organizes notes automatically, and turns analog writing into structured, searchable digital knowledge.",
+    "keywords": "AI smart pen, smart notebook, handwriting recognition, digital handwriting, handwritten notes, AI note taking, note taking system, paper to digital notes, connected notebook",
+    "ogImage": "@/d/opengraph.jpg",
+    "allowIndexing": true
+  },
+  "header": {
+    "logo": "@local:logo-wordmark.svg",
+    "logoAlt": "NŌTA",
+    "navLinks": [
+      { "label": "Specifications", "anchor": "specifications" },
+      { "label": "Who it's for", "anchor": "who-its-for" },
+      { "label": "About", "anchor": "about" },
+      { "label": "Inside the box", "anchor": "inside-the-box" }
+    ],
+    "orderButton": {
+      "label": "Order",
+      "productName": "Nota One",
+      "price": 300,
+      "currency": "USD",
+      "currencySymbol": "$",
+      "icon": "@/d/library_image-14633-symbol-i0odde8nz-logo.svg"
+    },
+    "menuImage": {
+      "desktop": "@/d/library_image-14639-symbol-ibp1e2m59-popup_order-img.png",
+      "mobileLarge": "@/d/library_image-14639-symbol-ibp1e2m59-popup_order-img480.png",
+      "mobile": "@/d/library_image-14639-symbol-ibp1e2m59-popup_order-img320.png",
+      "alt": "NŌTA smart pen set"
+    }
+  },
+  "preloader": { "enabled": true, "durationMs": 1400 },
+  "sections": [
+    {
+      "__component": "sections.hero",
+      "anchorId": "top",
+      "titleLineOne": "Smart pen",
+      "titleLineTwo": "for real thinking",
+      "penAnimation": "@/f/0_refinedcover_03_09.json",
+      "image": {
+        "desktop": "@/d/library_image-14634-symbol-is6ru9kkd-nota_hero_image_adaptive_866220.png",
+        "alt": "NŌTA smart pen"
+      }
+    },
+    {
+      "__component": "sections.specifications",
+      "anchorId": "specifications",
+      "titleLineOne": "Nota pen",
+      "titleLineTwo": "Specifications",
+      "groups": [
+        {
+          "title": "Writing System",
+          "lines": [
+            { "text": "Fountain pen nib" },
+            { "text": "Natural ink flow" },
+            { "text": "Replaceable pen ink cartridge", "textMobile": "Replaceable fountain-pen ink cartridge" },
+            { "text": "Designed for precise handwriting", "textMobile": "Designed for precise, expressive handwriting" }
+          ]
+        },
+        {
+          "title": "Capture Technology",
+          "lines": [
+            { "text": "High-precision optical tracking" },
+            { "text": "Real-time stroke capture" },
+            { "text": "Line-by-line accuracy" },
+            { "text": "Supports handwriting", "textMobile": "Supports handwriting, diagrams, sketches" }
+          ]
+        },
+        {
+          "title": "Digital Continuity",
+          "lines": [
+            { "text": "Notes sync automatically" },
+            { "text": "Searchable over time" },
+            { "text": "Structured with ai support" },
+            { "text": "Ready when you return" }
+          ]
+        }
+      ],
+      "image": {
+        "desktop": "@/d/library_image-14700-symbol-iw3g92519-nota_scene_2_img.png",
+        "tablet": "@/d/library_image-14699-symbol-icoj9ef2j-scene2-adaptive768-ezgifcom-png-to-webp-converter.webp",
+        "alt": "NŌTA pen, full length"
+      },
+      "bannerImage": {
+        "desktop": "@/d/library_image-14699-symbol-icoj9ef2j-scene2-adaptive480-ezgifcom-png-to-webp-converter.webp",
+        "alt": "NŌTA pen"
+      }
+    },
+    {
+      "__component": "sections.audience",
+      "anchorId": "who-its-for",
+      "statement": "Some thoughts need time, space, and a physical trace to exist.\nWriting by hand creates focus, presence, and a deeper connection with ideas. This tool is built around that simple truth.",
+      "label": "Who it's for:",
+      "intro": "This tool is made for people who think on paper. It keeps handwriting natural and focused, letting you write the way you always have without distractions or screens getting in the way.\nEverything you write syncs to the app, where your notes are organized, searchable, and ready to work with AI when you need more clarity or structure.",
+      "cards": [
+        { "title": "Students & Learners", "text": "Handwritten notes stay personal and intuitive, but become searchable, organized, and easy to study. Lectures, ideas, and revisions are captured as they are — then supported by AI summaries, text recognition, and quick navigation when it matters most." },
+        { "title": "Creators, Designers & Architects", "text": "Sketches, diagrams, concepts, and fragments of ideas belong on paper. This tool makes sure they don’t disappear. Everything drawn or written is safely stored, easy to revisit, and ready to evolve into something bigger — without interrupting the creative flow." },
+        { "title": "Managers & Product Thinkers", "text": "Meetings start on paper and end with structure. Notes turn into clear summaries, tasks, and follow-ups. The pen captures everything quietly, while the app helps organize decisions without pulling attention away from the room." }
+      ],
+      "video": "@/f/25824d842058045cd73c3feba327dd09_1920.mp4"
+    },
+    {
+      "__component": "sections.paper-scenes",
+      "anchorId": "about",
+      "titleLineOne": "Works with",
+      "titleLineTwo": "smart paper",
+      "slides": [
+        {
+          "heading": "We use special paper\nwith a nearly invisible\npattern",
+          "title": "For the pen, it's a precise map",
+          "text": "The pattern defines exact coordinates across the page, allowing the pen to capture every stroke with precision and consistency. For you, it feels like ordinary paper. For the system, it becomes a stable reference that turns handwriting into structured, accurate digital data.",
+          "image": {
+            "desktop": "@/d/nota_scene_4_img_01.jpg",
+            "tablet": "@/d/41_block.jpg",
+            "mobileLarge": "@/d/41_block_480.jpg",
+            "mobile": "@/d/41_block_mobile_1.jpg",
+            "alt": "Smart paper with an invisible dot pattern"
+          }
+        },
+        {
+          "heading": "Looks like paper.\nWorks like a system.",
+          "title": "For you, it’s just a blank sheet",
+          "text": "You write freely, without grids, guides, or visible markers. The paper feels clean and familiar, keeping your focus on ideas instead of tools. Nothing distracts you from the act of writing. Nothing changes in how you write — only what becomes possible after.",
+          "image": {
+            "desktop": "@/d/nota_scene_4_img_02.jpg",
+            "tablet": "@/d/42_block.jpg",
+            "mobileLarge": "@/d/42_block_480.jpg",
+            "mobile": "@/d/41_block_mobile_2.jpg",
+            "alt": "Writing on a blank NŌTA notepad"
+          }
+        },
+        {
+          "heading": "No delays. No glitches.\nNo random effects.",
+          "title": "AI-powered structure",
+          "text": "Handwriting is processed in real time and enriched quietly in the background. AI recognizes text, structure, and context to organize notes, highlight key ideas, and connect thoughts over time. The technology stays invisible, so your focus remains fully on writing.",
+          "image": {
+            "desktop": "@/d/nota_scene_4_img_03.jpg",
+            "tablet": "@/d/43_block.jpg",
+            "mobileLarge": "@/d/43_block_480.jpg",
+            "mobile": "@/d/41_block_mobile_4.jpg",
+            "alt": "Handwriting turned into structured notes"
+          }
+        },
+        {
+          "heading": "Everything you write is synced\nto your phone in real time",
+          "title": "Your notes. Already there.",
+          "text": "Every note is instantly transferred to your device and safely stored in your personal space. Access your thoughts anytime, organize them effortlessly, and continue working across devices. Your handwriting becomes part of a system that is searchable, structured, and always available.",
+          "image": {
+            "desktop": "@/d/nota_scene_4_img_04.jpg",
+            "tablet": "@/d/41_block1212.png",
+            "mobile": "@/d/41_block_mobile_3.jpg",
+            "alt": "Handwritten notes synced to a phone"
+          }
+        }
+      ]
+    },
+    {
+      "__component": "sections.inside-box",
+      "anchorId": "inside-the-box",
+      "titleLineOne": "Inside",
+      "titleLineTwo": "the box",
+      "kit": {
+        "title": "A complete, ready-to-use set",
+        "text": "Smart pen, Smartpaper notepad, charging cable, and instructions — carefully packaged for a hassle-free start.",
+        "image": {
+          "desktop": "@/d/library_image-14643-symbol-ispnvazts-nota_scene_5_img_01_adaptive.jpg",
+          "desktopLarge": "@/d/library_image-14643-symbol-ispnvazts-nota_scene_5_img1.jpg",
+          "tablet": "@/d/library_image-14642-symbol-it4oyiz32-nota_scene_5_img_01_adaptive.jpg",
+          "mobile": "@/d/library_image-14642-symbol-it4oyiz32-scene_5_320_smartpaper.jpg",
+          "alt": "Everything in the NŌTA box"
+        }
+      },
+      "statement": "A precision smart pen with a solid aluminum body, designed for natural handwriting and accurate digital capture. Seamlessly connects to smart paper, translating every stroke into structured digital data — no screens, no distractions, just writing.",
+      "items": [
+        {
+          "title": "The NŌTA Smart Pen",
+          "text": "Aluminum body, USB-C charging, physical control button, and Bluetooth connectivity.\nUp to 8 hours of active use with a lightweight, balanced design for everyday writing.",
+          "image": {
+            "desktop": "@/d/library_image-14643-symbol-ispnvazts-nota_scene_5_img_02.jpg",
+            "tablet": "@/d/library_image-14642-symbol-it4oyiz32-scene_5_768_devise-1.png",
+            "mobileLarge": "@/d/library_image-14642-symbol-it4oyiz32-scene_5_pen_static_480.png",
+            "mobile": "@/d/library_image-14642-symbol-it4oyiz32-scene_5_pen_static_320.png",
+            "alt": "The NŌTA smart pen"
+          }
+        },
+        {
+          "title": "Charging Adapter",
+          "text": "Compact USB-C power adapter with stable output for everyday charging.\nDesigned for safe, efficient power delivery with minimal heat.",
+          "image": {
+            "desktop": "@/d/library_image-14643-symbol-ispnvazts-nota_scene_5_img_03.jpg",
+            "tablet": "@/d/library_image-14642-symbol-it4oyiz32-nota_scene_5_img3_768.jpg",
+            "mobileLarge": "@/d/library_image-14642-symbol-it4oyiz32-nota_scene_5_img3_480.jpg",
+            "mobile": "@/d/library_image-14642-symbol-it4oyiz32-scene_5_adapter_static_320.png",
+            "alt": "USB-C charging adapter"
+          },
+          "hoverImage": {
+            "desktop": "@/d/library_image-14643-symbol-ispnvazts-new-scene_5_adapter.jpg",
+            "tablet": "@/d/library_image-14642-symbol-it4oyiz32-new-scene_5_adapter.jpg",
+            "alt": "Charging adapter, close-up"
+          }
+        }
+      ]
+    },
+    {
+      "__component": "sections.details",
+      "anchorId": "details",
+      "cards": [
+        {
+          "label": "Flush-fit precision cap",
+          "labelMobile": "Flush-fit precision cap",
+          "image": {
+            "desktop": "@/d/library_image-14686-symbol-i71z9t68q-scene_6_992_card-1.jpg",
+            "desktopLarge": "@/d/library_image-14686-symbol-i71z9t68q-nota_scene_6_img_01.jpg",
+            "tablet": "@/d/library_image-14685-symbol-iag8qchrn-nota_scene_6_img_01.jpg",
+            "mobileLarge": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_480_card-1.png",
+            "mobile": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_320_card-1.png",
+            "alt": "Flush-fit pen cap"
+          }
+        },
+        {
+          "labelMobile": "Refined colors. Personal expression",
+          "image": {
+            "desktop": "@/d/library_image-14686-symbol-i71z9t68q-nota_scene_6_img_02.jpg",
+            "tablet": "@/d/library_image-14685-symbol-iag8qchrn-nota_scene_6_img_02.jpg",
+            "mobileLarge": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_480_card-2.png",
+            "mobile": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_320_card-2.png",
+            "alt": "NŌTA pens in several colours"
+          }
+        },
+        {
+          "label": "Refined colors. Personal expression",
+          "image": {
+            "desktop": "@/d/library_image-14686-symbol-i71z9t68q-nota_scene_6_img_03.jpg",
+            "tablet": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_768_card-3.png",
+            "alt": "Pen colour detail"
+          }
+        },
+        {
+          "label": "Aluminum body",
+          "labelMobile": "Aluminum body",
+          "image": {
+            "desktop": "@/d/library_image-14686-symbol-i71z9t68q-scene_6_992_card-5.jpg",
+            "desktopLarge": "@/d/library_image-14686-symbol-i71z9t68q-scene_6_1440_card_5.png",
+            "desktopXL": "@/d/library_image-14686-symbol-i71z9t68q-nota_scene_6_img_05.jpg",
+            "tablet": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_768_card-5.png",
+            "mobileLarge": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_480_card-5.png",
+            "mobile": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_320_card-5.png",
+            "alt": "Aluminium pen body"
+          }
+        },
+        {
+          "image": {
+            "desktop": "@/d/library_image-14686-symbol-i71z9t68q-nota_scene_6_img_06.jpg",
+            "tablet": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_768_card-6.png",
+            "mobile": "@/d/library_image-14685-symbol-iag8qchrn-scene_6_320_card-6.png",
+            "alt": "Pen resting on smart paper"
+          }
+        }
+      ],
+      "video": "@/f/7b66fa812d04f9c7075f91ef42d4dd53_1920.mp4",
+      "videoLabel": "Durable metal nib, low-profile control button"
+    },
+    {
+      "__component": "sections.colors",
+      "anchorId": "colors",
+      "slides": [
+        { "lineOne": "Impossible to", "lineTwo": "overthink",
+          "image": { "desktop": "@/d/library_image-14782-symbol-icmdrs40h-nota_scene_7_img_01.jpg", "tablet": "@/d/library_image-14781-symbol-i64njjjjo-nota_scene_7_img_01.jpg", "alt": "NŌTA pen in silver" } },
+        { "lineOne": "Graphite Black.", "lineTwo": "Clarity in silence.",
+          "image": { "desktop": "@/d/library_image-14782-symbol-icmdrs40h-nota_scene_7_img_02.jpg", "tablet": "@/d/library_image-14781-symbol-i64njjjjo-nota_scene_7_img_02.jpg", "alt": "NŌTA pen in Graphite Black" } },
+        { "lineOne": "Mist Blue.", "lineTwo": "Light thinking.",
+          "image": { "desktop": "@/d/library_image-14782-symbol-icmdrs40h-nota_scene_7_img_03.jpg", "tablet": "@/d/library_image-14781-symbol-i64njjjjo-nota_scene_7_img_03.jpg", "alt": "NŌTA pen in Mist Blue" } },
+        { "lineOne": "Precision Red.", "lineTwo": "Form follows thought.",
+          "image": { "desktop": "@/d/library_image-14782-symbol-icmdrs40h-nota_scene_7_img_04.jpg", "tablet": "@/d/library_image-14781-symbol-i64njjjjo-nota_scene_7_img_04.jpg", "alt": "NŌTA pen in Precision Red" } },
+        { "lineOne": "Bright Orange.", "lineTwo": "Steady focus.",
+          "image": { "desktop": "@/d/library_image-14782-symbol-icmdrs40h-nota_scene_7_img_05.jpg", "tablet": "@/d/library_image-14781-symbol-i64njjjjo-nota_scene_7_img_05.jpg", "alt": "NŌTA pen in Bright Orange" } }
+      ]
+    }
+  ],
+  "signupPopup": {
+    "title": "Stay ahead",
+    "subtitleLineOne": "Launching soon. Get early access",
+    "subtitleLineTwo": "and insider updates",
+    "emailPlaceholder": "E-mail",
+    "buttonLabel": "Notify me",
+    "requiredMessage": "This field is required",
+    "invalidMessage": "Enter a valid e-mail",
+    "successMessage": "All set. We’ll keep you posted",
+    "errorMessage": "Something went wrong! Try again",
+    "closeLabel": "Close"
+  },
+  "footer": {
+    "statement": "NŌTA creates tools that respect the way people think and write.\nNatural handwriting, quietly connected to digital structure.",
+    "navTitle": "Navigation",
+    "navLinks": [
+      { "label": "Specifications", "anchor": "specifications" },
+      { "label": "Who it's for", "anchor": "who-its-for" },
+      { "label": "About", "anchor": "about" },
+      { "label": "Inside the box", "anchor": "inside-the-box" }
+    ],
+    "yearLabel": "Year",
+    "year": "2026",
+    "copyright": "@2026 Nōta Team",
+    "designCredits": [
+      { "label": "Designed by Alice", "href": "https://www.behance.net/alicem", "openInNewTab": true },
+      { "label": "& UPROCK Studio", "href": "https://www.uprock.ru/", "openInNewTab": true }
+    ],
+    "platformCredit": { "label": "Built with Next.js + Strapi", "href": "https://github.com/malinanu/Senior_Web-Developer_Interview_Assignment_MALIN", "openInNewTab": true },
+    "teamButtonLabel": "Builded by NōtaTeam",
+    "teamMembers": [
+      { "name": "Alexandra Kazimirskaya" },
+      { "name": "Daria Zubareva" },
+      { "name": "Olga Kopyeva" },
+      { "name": "Stefania Orlova" },
+      { "name": "Dobrinya Karepin" },
+      { "name": "Maya Melnichuk" },
+      { "name": "Valeria Yalova-Chernova" },
+      { "name": "Natalia Borovkova" },
+      { "name": "Anastasia Voronova" }
+    ],
+    "divider": "@/d/library_image-14785-symbol-iof6gcmn1-ellipse_6750.svg"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_sections_paper_scenes",
+  "info": {
+    "displayName": "Smart paper scenes",
+    "icon": "layer"
+  },
+  "options": {},
+  "attributes": {
+    "anchorId": {
+      "type": "string",
+      "regex": "^[a-z0-9-]*$"
+    },
+    "titleLineOne": {
+      "type": "string",
+      "required": true
+    },
+    "titleLineTwo": {
+      "type": "string",
+      "required": true
+    },
+    "slides": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.scene-slide"
+    }
+  }
+}

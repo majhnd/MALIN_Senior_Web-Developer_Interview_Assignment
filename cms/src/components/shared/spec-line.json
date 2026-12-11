@@ -1,7 +1,7 @@
 {
-  "collectionName": "components_shared_text_line",
+  "collectionName": "components_shared_spec_line",
   "info": {
-    "displayName": "Text line",
+    "displayName": "Specification line",
     "icon": "bulletList"
   },
   "options": {},

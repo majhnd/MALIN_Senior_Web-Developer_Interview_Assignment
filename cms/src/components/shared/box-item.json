@@ -15,11 +15,14 @@
       "required": true
     },
     "image": {
-      "type": "media",
-      "multiple": false,
-      "allowedTypes": [
-        "images"
-      ]
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    },
+    "hoverImage": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
     }
   }
 }

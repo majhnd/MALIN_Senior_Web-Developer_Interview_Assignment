@@ -7,17 +7,18 @@
   "options": {},
   "attributes": {
     "anchorId": {
-      "type": "string"
+      "type": "string",
+      "regex": "^[a-z0-9-]*$"
     },
-    "title": {
+    "titleLineOne": {
       "type": "string",
       "required": true
     },
-    "subtitle": {
+    "titleLineTwo": {
       "type": "string",
       "required": true
     },
-    "lottie": {
+    "penAnimation": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [

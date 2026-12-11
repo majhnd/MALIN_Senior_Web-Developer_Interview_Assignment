@@ -7,26 +7,29 @@
   "options": {},
   "attributes": {
     "anchorId": {
-      "type": "string"
+      "type": "string",
+      "regex": "^[a-z0-9-]*$"
     },
-    "description": {
-      "type": "text"
-    },
-    "callouts": {
+    "cards": {
       "type": "component",
       "repeatable": true,
-      "component": "shared.callout"
-    },
-    "image": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.responsive-image"
+      "component": "shared.detail-card"
     },
     "video": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
         "videos"
+      ]
+    },
+    "videoLabel": {
+      "type": "string"
+    },
+    "videoPoster": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
       ]
     }
   }

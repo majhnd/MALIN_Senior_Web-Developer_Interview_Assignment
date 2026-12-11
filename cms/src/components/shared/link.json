@@ -16,7 +16,7 @@
     },
     "openInNewTab": {
       "type": "boolean",
-      "default": false
+      "default": true
     }
   }
 }

@@ -7,20 +7,17 @@ export interface LayoutFooter extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    builtCredit: Schema.Attribute.String;
     copyright: Schema.Attribute.String & Schema.Attribute.Required;
-    designCredit: Schema.Attribute.String;
+    designCredits: Schema.Attribute.Component<'shared.link', true>;
+    divider: Schema.Attribute.Media<'images'>;
     navLinks: Schema.Attribute.Component<'shared.nav-link', true>;
-    navTitle: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Navigation'>;
+    navTitle: Schema.Attribute.String & Schema.Attribute.Required;
     platformCredit: Schema.Attribute.Component<'shared.link', false>;
-    statement: Schema.Attribute.Text;
+    statement: Schema.Attribute.Text & Schema.Attribute.Required;
+    teamButtonLabel: Schema.Attribute.String & Schema.Attribute.Required;
     teamMembers: Schema.Attribute.Component<'shared.team-member', true>;
     year: Schema.Attribute.String & Schema.Attribute.Required;
-    yearLabel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Year'>;
+    yearLabel: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -31,10 +28,9 @@ export interface LayoutHeader extends Struct.ComponentSchema {
     icon: 'apps';
   };
   attributes: {
-    logo: Schema.Attribute.Media<'images'>;
-    logoAlt: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'N\u014CTA'>;
+    logo: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    logoAlt: Schema.Attribute.String & Schema.Attribute.Required;
+    menuImage: Schema.Attribute.Component<'shared.responsive-image', false>;
     navLinks: Schema.Attribute.Component<'shared.nav-link', true>;
     orderButton: Schema.Attribute.Component<'layout.order-button', false>;
   };
@@ -53,6 +49,7 @@ export interface LayoutOrderButton extends Struct.ComponentSchema {
     currencySymbol: Schema.Attribute.String &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'$'>;
+    icon: Schema.Attribute.Media<'images'>;
     label: Schema.Attribute.String & Schema.Attribute.Required;
     price: Schema.Attribute.Decimal & Schema.Attribute.Required;
     productName: Schema.Attribute.String & Schema.Attribute.Required;
@@ -66,7 +63,15 @@ export interface LayoutPreloader extends Struct.ComponentSchema {
     icon: 'clock';
   };
   attributes: {
-    durationMs: Schema.Attribute.Integer & Schema.Attribute.DefaultTo<1400>;
+    durationMs: Schema.Attribute.Integer &
+      Schema.Attribute.SetMinMax<
+        {
+          max: 5000;
+          min: 0;
+        },
+        number
+      > &
+      Schema.Attribute.DefaultTo<1400>;
     enabled: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
@@ -79,31 +84,15 @@ export interface LayoutSignupPopup extends Struct.ComponentSchema {
   };
   attributes: {
     buttonLabel: Schema.Attribute.String & Schema.Attribute.Required;
-    closeLabel: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'Close'>;
-    emailPlaceholder: Schema.Attribute.String &
-      Schema.Attribute.Required &
-      Schema.Attribute.DefaultTo<'E-mail'>;
+    closeLabel: Schema.Attribute.String & Schema.Attribute.Required;
+    emailPlaceholder: Schema.Attribute.String & Schema.Attribute.Required;
     errorMessage: Schema.Attribute.String & Schema.Attribute.Required;
-    image: Schema.Attribute.Component<'shared.responsive-image', false>;
     invalidMessage: Schema.Attribute.String & Schema.Attribute.Required;
     requiredMessage: Schema.Attribute.String & Schema.Attribute.Required;
-    subtitle: Schema.Attribute.Text & Schema.Attribute.Required;
+    subtitleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
+    subtitleLineTwo: Schema.Attribute.String;
     successMessage: Schema.Attribute.String & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
-export interface SectionsAbout extends Struct.ComponentSchema {
-  collectionName: 'components_sections_about';
-  info: {
-    displayName: 'About';
-    icon: 'information';
-  };
-  attributes: {
-    anchorId: Schema.Attribute.String;
-    text: Schema.Attribute.Text & Schema.Attribute.Required;
   };
 }
 
@@ -116,9 +105,10 @@ export interface SectionsAudience extends Struct.ComponentSchema {
   attributes: {
     anchorId: Schema.Attribute.String;
     cards: Schema.Attribute.Component<'shared.audience-card', true>;
-    introPrimary: Schema.Attribute.Text & Schema.Attribute.Required;
-    introSecondary: Schema.Attribute.Text;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    intro: Schema.Attribute.Text & Schema.Attribute.Required;
+    label: Schema.Attribute.String & Schema.Attribute.Required;
+    statement: Schema.Attribute.Text & Schema.Attribute.Required;
+    video: Schema.Attribute.Media<'videos'>;
   };
 }
 
@@ -130,8 +120,7 @@ export interface SectionsColors extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    variants: Schema.Attribute.Component<'shared.color-variant', true>;
+    slides: Schema.Attribute.Component<'shared.color-slide', true>;
   };
 }
 
@@ -143,23 +132,10 @@ export interface SectionsDetails extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
-    callouts: Schema.Attribute.Component<'shared.callout', true>;
-    description: Schema.Attribute.Text;
-    image: Schema.Attribute.Component<'shared.responsive-image', false>;
+    cards: Schema.Attribute.Component<'shared.detail-card', true>;
     video: Schema.Attribute.Media<'videos'>;
-  };
-}
-
-export interface SectionsFeatureScenes extends Struct.ComponentSchema {
-  collectionName: 'components_sections_feature_scenes';
-  info: {
-    displayName: 'Feature scenes';
-    icon: 'layer';
-  };
-  attributes: {
-    anchorId: Schema.Attribute.String;
-    badge: Schema.Attribute.String;
-    slides: Schema.Attribute.Component<'shared.slide', true>;
+    videoLabel: Schema.Attribute.String;
+    videoPoster: Schema.Attribute.Media<'images'>;
   };
 }
 
@@ -172,9 +148,9 @@ export interface SectionsHero extends Struct.ComponentSchema {
   attributes: {
     anchorId: Schema.Attribute.String;
     image: Schema.Attribute.Component<'shared.responsive-image', false>;
-    lottie: Schema.Attribute.Media<'files'>;
-    subtitle: Schema.Attribute.String & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    penAnimation: Schema.Attribute.Media<'files'>;
+    titleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
+    titleLineTwo: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -186,23 +162,25 @@ export interface SectionsInsideBox extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
-    image: Schema.Attribute.Component<'shared.responsive-image', false>;
     items: Schema.Attribute.Component<'shared.box-item', true>;
-    subtitle: Schema.Attribute.String & Schema.Attribute.Required;
-    text: Schema.Attribute.Text & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    kit: Schema.Attribute.Component<'shared.box-item', false>;
+    statement: Schema.Attribute.Text & Schema.Attribute.Required;
+    titleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
+    titleLineTwo: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
-export interface SectionsManifesto extends Struct.ComponentSchema {
-  collectionName: 'components_sections_manifesto';
+export interface SectionsPaperScenes extends Struct.ComponentSchema {
+  collectionName: 'components_sections_paper_scenes';
   info: {
-    displayName: 'Manifesto';
-    icon: 'quote';
+    displayName: 'Smart paper scenes';
+    icon: 'layer';
   };
   attributes: {
     anchorId: Schema.Attribute.String;
-    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    slides: Schema.Attribute.Component<'shared.scene-slide', true>;
+    titleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
+    titleLineTwo: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -214,10 +192,11 @@ export interface SectionsSpecifications extends Struct.ComponentSchema {
   };
   attributes: {
     anchorId: Schema.Attribute.String;
+    bannerImage: Schema.Attribute.Component<'shared.responsive-image', false>;
     groups: Schema.Attribute.Component<'shared.spec-group', true>;
     image: Schema.Attribute.Component<'shared.responsive-image', false>;
-    productName: Schema.Attribute.String & Schema.Attribute.Required;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
+    titleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
+    titleLineTwo: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -228,7 +207,6 @@ export interface SharedAudienceCard extends Struct.ComponentSchema {
     icon: 'user';
   };
   attributes: {
-    image: Schema.Attribute.Component<'shared.responsive-image', false>;
     text: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
@@ -241,34 +219,37 @@ export interface SharedBoxItem extends Struct.ComponentSchema {
     icon: 'cube';
   };
   attributes: {
-    image: Schema.Attribute.Media<'images'>;
+    hoverImage: Schema.Attribute.Component<'shared.responsive-image', false>;
+    image: Schema.Attribute.Component<'shared.responsive-image', false>;
     text: Schema.Attribute.Text & Schema.Attribute.Required;
     title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
-export interface SharedCallout extends Struct.ComponentSchema {
-  collectionName: 'components_shared_callout';
+export interface SharedColorSlide extends Struct.ComponentSchema {
+  collectionName: 'components_shared_color_slide';
   info: {
-    displayName: 'Callout';
-    icon: 'message';
-  };
-  attributes: {
-    label: Schema.Attribute.String & Schema.Attribute.Required;
-  };
-}
-
-export interface SharedColorVariant extends Struct.ComponentSchema {
-  collectionName: 'components_shared_color_variant';
-  info: {
-    displayName: 'Colour variant';
+    displayName: 'Colour slide';
     icon: 'paint';
   };
   attributes: {
     image: Schema.Attribute.Component<'shared.responsive-image', false>;
-    name: Schema.Attribute.String & Schema.Attribute.Required;
-    swatchHex: Schema.Attribute.String & Schema.Attribute.Required;
-    tagline: Schema.Attribute.String & Schema.Attribute.Required;
+    lineOne: Schema.Attribute.String & Schema.Attribute.Required;
+    lineTwo: Schema.Attribute.String & Schema.Attribute.Required;
+    thumbnail: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface SharedDetailCard extends Struct.ComponentSchema {
+  collectionName: 'components_shared_detail_card';
+  info: {
+    displayName: 'Detail card';
+    icon: 'search';
+  };
+  attributes: {
+    image: Schema.Attribute.Component<'shared.responsive-image', false>;
+    label: Schema.Attribute.String;
+    labelMobile: Schema.Attribute.String;
   };
 }
 
@@ -281,7 +262,7 @@ export interface SharedLink extends Struct.ComponentSchema {
   attributes: {
     href: Schema.Attribute.String & Schema.Attribute.Required;
     label: Schema.Attribute.String & Schema.Attribute.Required;
-    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<false>;
+    openInNewTab: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
   };
 }
 
@@ -289,7 +270,7 @@ export interface SharedNavLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_nav_link';
   info: {
     displayName: 'Nav link';
-    icon: 'arrow-right';
+    icon: 'arrowRight';
   };
   attributes: {
     anchor: Schema.Attribute.String & Schema.Attribute.Required;
@@ -306,8 +287,26 @@ export interface SharedResponsiveImage extends Struct.ComponentSchema {
   attributes: {
     alt: Schema.Attribute.String;
     desktop: Schema.Attribute.Media<'images'> & Schema.Attribute.Required;
+    desktopLarge: Schema.Attribute.Media<'images'>;
+    desktopXL: Schema.Attribute.Media<'images'>;
     mobile: Schema.Attribute.Media<'images'>;
+    mobileLarge: Schema.Attribute.Media<'images'>;
     tablet: Schema.Attribute.Media<'images'>;
+  };
+}
+
+export interface SharedSceneSlide extends Struct.ComponentSchema {
+  collectionName: 'components_shared_scene_slide';
+  info: {
+    displayName: 'Scene slide';
+    icon: 'picture';
+  };
+  attributes: {
+    heading: Schema.Attribute.Text & Schema.Attribute.Required;
+    image: Schema.Attribute.Component<'shared.responsive-image', false>;
+    text: Schema.Attribute.Text & Schema.Attribute.Required;
+    thumbnail: Schema.Attribute.Media<'images'>;
+    title: Schema.Attribute.String & Schema.Attribute.Required;
   };
 }
 
@@ -318,6 +317,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
     icon: 'search';
   };
   attributes: {
+    allowIndexing: Schema.Attribute.Boolean & Schema.Attribute.DefaultTo<true>;
     canonicalUrl: Schema.Attribute.String;
     keywords: Schema.Attribute.Text;
     metaDescription: Schema.Attribute.Text &
@@ -334,21 +334,6 @@ export interface SharedSeo extends Struct.ComponentSchema {
   };
 }
 
-export interface SharedSlide extends Struct.ComponentSchema {
-  collectionName: 'components_shared_slide';
-  info: {
-    displayName: 'Slide';
-    icon: 'picture';
-  };
-  attributes: {
-    media: Schema.Attribute.Component<'shared.responsive-image', false>;
-    subtitle: Schema.Attribute.String;
-    text: Schema.Attribute.Text;
-    title: Schema.Attribute.String & Schema.Attribute.Required;
-    video: Schema.Attribute.Media<'videos'>;
-  };
-}
-
 export interface SharedSpecGroup extends Struct.ComponentSchema {
   collectionName: 'components_shared_spec_group';
   info: {
@@ -356,8 +341,20 @@ export interface SharedSpecGroup extends Struct.ComponentSchema {
     icon: 'layer';
   };
   attributes: {
-    items: Schema.Attribute.Component<'shared.text-line', true>;
+    lines: Schema.Attribute.Component<'shared.spec-line', true>;
     title: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
+export interface SharedSpecLine extends Struct.ComponentSchema {
+  collectionName: 'components_shared_spec_line';
+  info: {
+    displayName: 'Specification line';
+    icon: 'bulletList';
+  };
+  attributes: {
+    text: Schema.Attribute.String & Schema.Attribute.Required;
+    textMobile: Schema.Attribute.String;
   };
 }
 
@@ -373,18 +370,6 @@ export interface SharedTeamMember extends Struct.ComponentSchema {
   };
 }
 
-export interface SharedTextLine extends Struct.ComponentSchema {
-  collectionName: 'components_shared_text_line';
-  info: {
-    displayName: 'Text line';
-    icon: 'bulletList';
-  };
-  attributes: {
-    text: Schema.Attribute.String & Schema.Attribute.Required;
-    textMobile: Schema.Attribute.String;
-  };
-}
-
 declare module '@strapi/strapi' {
   export namespace Public {
     export interface ComponentSchemas {
@@ -393,27 +378,25 @@ declare module '@strapi/strapi' {
       'layout.order-button': LayoutOrderButton;
       'layout.preloader': LayoutPreloader;
       'layout.signup-popup': LayoutSignupPopup;
-      'sections.about': SectionsAbout;
       'sections.audience': SectionsAudience;
       'sections.colors': SectionsColors;
       'sections.details': SectionsDetails;
-      'sections.feature-scenes': SectionsFeatureScenes;
       'sections.hero': SectionsHero;
       'sections.inside-box': SectionsInsideBox;
-      'sections.manifesto': SectionsManifesto;
+      'sections.paper-scenes': SectionsPaperScenes;
       'sections.specifications': SectionsSpecifications;
       'shared.audience-card': SharedAudienceCard;
       'shared.box-item': SharedBoxItem;
-      'shared.callout': SharedCallout;
-      'shared.color-variant': SharedColorVariant;
+      'shared.color-slide': SharedColorSlide;
+      'shared.detail-card': SharedDetailCard;
       'shared.link': SharedLink;
       'shared.nav-link': SharedNavLink;
       'shared.responsive-image': SharedResponsiveImage;
+      'shared.scene-slide': SharedSceneSlide;
       'shared.seo': SharedSeo;
-      'shared.slide': SharedSlide;
       'shared.spec-group': SharedSpecGroup;
+      'shared.spec-line': SharedSpecLine;
       'shared.team-member': SharedTeamMember;
-      'shared.text-line': SharedTextLine;
     }
   }
 }

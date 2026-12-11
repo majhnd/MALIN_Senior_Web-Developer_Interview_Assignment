@@ -13,11 +13,6 @@
     "text": {
       "type": "text",
       "required": true
-    },
-    "image": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.responsive-image"
     }
   }
 }

@@ -7,16 +7,13 @@
   "options": {},
   "attributes": {
     "anchorId": {
-      "type": "string"
-    },
-    "title": {
       "type": "string",
-      "required": true
+      "regex": "^[a-z0-9-]*$"
     },
-    "variants": {
+    "slides": {
       "type": "component",
       "repeatable": true,
-      "component": "shared.color-variant"
+      "component": "shared.color-slide"
     }
   }
 }

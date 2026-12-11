@@ -1,31 +1,29 @@
 {
-  "collectionName": "components_shared_slide",
+  "collectionName": "components_shared_color_slide",
   "info": {
-    "displayName": "Slide",
-    "icon": "picture"
+    "displayName": "Colour slide",
+    "icon": "paint"
   },
   "options": {},
   "attributes": {
-    "title": {
+    "lineOne": {
       "type": "string",
       "required": true
     },
-    "subtitle": {
-      "type": "string"
+    "lineTwo": {
+      "type": "string",
+      "required": true
     },
-    "text": {
-      "type": "text"
-    },
-    "media": {
+    "image": {
       "type": "component",
       "repeatable": false,
       "component": "shared.responsive-image"
     },
-    "video": {
+    "thumbnail": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [
-        "videos"
+        "images"
       ]
     }
   }

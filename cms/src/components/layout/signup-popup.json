@@ -10,14 +10,16 @@
       "type": "string",
       "required": true
     },
-    "subtitle": {
-      "type": "text",
+    "subtitleLineOne": {
+      "type": "string",
       "required": true
+    },
+    "subtitleLineTwo": {
+      "type": "string"
     },
     "emailPlaceholder": {
       "type": "string",
-      "required": true,
-      "default": "E-mail"
+      "required": true
     },
     "buttonLabel": {
       "type": "string",
@@ -41,13 +43,7 @@
     },
     "closeLabel": {
       "type": "string",
-      "required": true,
-      "default": "Close"
-    },
-    "image": {
-      "type": "component",
-      "repeatable": false,
-      "component": "shared.responsive-image"
+      "required": true
     }
   }
 }

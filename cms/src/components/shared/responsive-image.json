@@ -14,7 +14,28 @@
       ],
       "required": true
     },
+    "desktopLarge": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "desktopXL": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
     "tablet": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
+    },
+    "mobileLarge": {
       "type": "media",
       "multiple": false,
       "allowedTypes": [

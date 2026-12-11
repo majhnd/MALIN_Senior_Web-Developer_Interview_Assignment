@@ -11,12 +11,12 @@
       "multiple": false,
       "allowedTypes": [
         "images"
-      ]
+      ],
+      "required": true
     },
     "logoAlt": {
       "type": "string",
-      "required": true,
-      "default": "NŌTA"
+      "required": true
     },
     "navLinks": {
       "type": "component",
@@ -27,6 +27,11 @@
       "type": "component",
       "repeatable": false,
       "component": "layout.order-button"
+    },
+    "menuImage": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
     }
   }
 }

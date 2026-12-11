@@ -14,12 +14,14 @@
     "seo": {
       "type": "component",
       "repeatable": false,
-      "component": "shared.seo"
+      "component": "shared.seo",
+      "required": true
     },
     "header": {
       "type": "component",
       "repeatable": false,
-      "component": "layout.header"
+      "component": "layout.header",
+      "required": true
     },
     "preloader": {
       "type": "component",
@@ -31,24 +33,24 @@
       "components": [
         "sections.hero",
         "sections.specifications",
-        "sections.manifesto",
         "sections.audience",
-        "sections.feature-scenes",
+        "sections.paper-scenes",
         "sections.inside-box",
         "sections.details",
-        "sections.colors",
-        "sections.about"
+        "sections.colors"
       ]
     },
     "signupPopup": {
       "type": "component",
       "repeatable": false,
-      "component": "layout.signup-popup"
+      "component": "layout.signup-popup",
+      "required": true
     },
     "footer": {
       "type": "component",
       "repeatable": false,
-      "component": "layout.footer"
+      "component": "layout.footer",
+      "required": true
     }
   }
 }

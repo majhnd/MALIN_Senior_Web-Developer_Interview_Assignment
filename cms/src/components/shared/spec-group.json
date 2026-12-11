@@ -10,10 +10,10 @@
       "type": "string",
       "required": true
     },
-    "items": {
+    "lines": {
       "type": "component",
       "repeatable": true,
-      "component": "shared.text-line"
+      "component": "shared.spec-line"
     }
   }
 }

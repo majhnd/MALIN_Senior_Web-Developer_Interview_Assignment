@@ -28,6 +28,10 @@
       "allowedTypes": [
         "images"
       ]
+    },
+    "allowIndexing": {
+      "type": "boolean",
+      "default": true
     }
   }
 }

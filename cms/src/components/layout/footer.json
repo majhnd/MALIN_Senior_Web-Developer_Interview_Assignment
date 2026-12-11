@@ -6,10 +6,13 @@
   },
   "options": {},
   "attributes": {
+    "statement": {
+      "type": "text",
+      "required": true
+    },
     "navTitle": {
       "type": "string",
-      "required": true,
-      "default": "Navigation"
+      "required": true
     },
     "navLinks": {
       "type": "component",
@@ -18,8 +21,7 @@
     },
     "yearLabel": {
       "type": "string",
-      "required": true,
-      "default": "Year"
+      "required": true
     },
     "year": {
       "type": "string",
@@ -29,24 +31,31 @@
       "type": "string",
       "required": true
     },
-    "statement": {
-      "type": "text"
-    },
-    "designCredit": {
-      "type": "string"
-    },
-    "builtCredit": {
-      "type": "string"
+    "designCredits": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.link"
     },
     "platformCredit": {
       "type": "component",
       "repeatable": false,
       "component": "shared.link"
     },
+    "teamButtonLabel": {
+      "type": "string",
+      "required": true
+    },
     "teamMembers": {
       "type": "component",
       "repeatable": true,
       "component": "shared.team-member"
+    },
+    "divider": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

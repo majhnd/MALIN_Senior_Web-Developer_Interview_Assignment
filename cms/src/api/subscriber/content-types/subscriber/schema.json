@@ -21,10 +21,8 @@
       "default": "stay-ahead-popup"
     },
     "userAgent": {
-      "type": "string"
-    },
-    "consentAt": {
-      "type": "datetime"
+      "type": "string",
+      "maxLength": 255
     }
   }
 }

@@ -27,6 +27,13 @@
       "type": "string",
       "required": true,
       "default": "$"
+    },
+    "icon": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "images"
+      ]
     }
   }
 }

@@ -2,7 +2,7 @@
   "collectionName": "components_shared_nav_link",
   "info": {
     "displayName": "Nav link",
-    "icon": "arrow-right"
+    "icon": "arrowRight"
   },
   "options": {},
   "attributes": {

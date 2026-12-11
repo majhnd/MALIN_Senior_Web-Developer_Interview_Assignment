@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_shared_detail_card",
+  "info": {
+    "displayName": "Detail card",
+    "icon": "search"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string"
+    },
+    "labelMobile": {
+      "type": "string"
+    },
+    "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    }
+  }
+}

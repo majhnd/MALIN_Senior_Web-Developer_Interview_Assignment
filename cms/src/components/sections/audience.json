@@ -7,23 +7,32 @@
   "options": {},
   "attributes": {
     "anchorId": {
-      "type": "string"
-    },
-    "title": {
       "type": "string",
-      "required": true
+      "regex": "^[a-z0-9-]*$"
     },
-    "introPrimary": {
+    "statement": {
       "type": "text",
       "required": true
     },
-    "introSecondary": {
-      "type": "text"
+    "label": {
+      "type": "string",
+      "required": true
+    },
+    "intro": {
+      "type": "text",
+      "required": true
     },
     "cards": {
       "type": "component",
       "repeatable": true,
       "component": "shared.audience-card"
+    },
+    "video": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": [
+        "videos"
+      ]
     }
   }
 }

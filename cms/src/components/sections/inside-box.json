@@ -7,24 +7,25 @@
   "options": {},
   "attributes": {
     "anchorId": {
-      "type": "string"
+      "type": "string",
+      "regex": "^[a-z0-9-]*$"
     },
-    "title": {
+    "titleLineOne": {
       "type": "string",
       "required": true
     },
-    "subtitle": {
+    "titleLineTwo": {
       "type": "string",
       "required": true
     },
-    "text": {
-      "type": "text",
-      "required": true
-    },
-    "image": {
+    "kit": {
       "type": "component",
       "repeatable": false,
-      "component": "shared.responsive-image"
+      "component": "shared.box-item"
+    },
+    "statement": {
+      "type": "text",
+      "required": true
     },
     "items": {
       "type": "component",

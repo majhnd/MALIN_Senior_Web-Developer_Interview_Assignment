@@ -7,13 +7,14 @@
   "options": {},
   "attributes": {
     "anchorId": {
-      "type": "string"
+      "type": "string",
+      "regex": "^[a-z0-9-]*$"
     },
-    "title": {
+    "titleLineOne": {
       "type": "string",
       "required": true
     },
-    "productName": {
+    "titleLineTwo": {
       "type": "string",
       "required": true
     },
@@ -23,6 +24,11 @@
       "component": "shared.spec-group"
     },
     "image": {
+      "type": "component",
+      "repeatable": false,
+      "component": "shared.responsive-image"
+    },
+    "bannerImage": {
       "type": "component",
       "repeatable": false,
       "component": "shared.responsive-image"
