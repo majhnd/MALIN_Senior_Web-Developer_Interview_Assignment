@@ -1,0 +1,10 @@
+/* slider, converted from the original design.css */
+@media (max-width: 991px) {
+  [data-el="slider__slide-2"] { height: 100%; }
+  [data-el="slider__slide-3"] { height: 100%; }
+  [data-el="slider__slide-4"] { height: 100%; }
+  [data-el="slider__dot"].is-current { background-image: linear-gradient(rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 100%); border-top-color: rgba(43, 187, 220, 0); border-left-color: rgba(43, 187, 220, 0); border-right-color: rgba(43, 187, 220, 0); border-bottom-color: rgba(43, 187, 220, 0); }
+  [data-el="slider__arrow-prev-2"] { display: none; }
+  [data-el="slider__arrow-next-2"] { display: none; }
+  [data-el="slider__dot-2"].is-current { background-image: linear-gradient(rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 1) 100%); }
+}

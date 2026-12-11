@@ -5,7 +5,7 @@ html { -webkit-text-size-adjust: 100%; scroll-behavior: auto; }
 body {
   font-family: var(--font-sans), system-ui, sans-serif;
   color: #000;
-  background: #000;
+  background: #fff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   overflow-x: hidden;
@@ -72,3 +72,6 @@ html.is-menu-open, html.is-menu-open body { overflow: hidden; }
 [data-el="button-order__texts-2"] > :first-child { margin-right: 0.28em; }
 .popup-menu .menu-link { color: #000; }
 .popup-menu .menu-link:hover { border-bottom-color: #000; }
+
+.root { position: relative; }
+@media (max-width: 991px) { .black-bg__wrapper { background: none; } }

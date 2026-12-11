@@ -1,0 +1,107 @@
+/* paper, converted from the original design.css */
+.paper__container { max-width: none; }
+.paper__camera { max-width: none; height: 100vh; position: sticky; top: 0px; overflow-x: hidden; overflow-y: hidden; }
+.paper__cover { display: flex; flex-direction: column; align-items: center; height: 100vh; justify-content: center; }
+.paper__curtains { height: 100vh; display: grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr 1fr; grid-template-rows: auto; position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; }
+.paper__curtain { border-top-width: 0px; border-right-width: 1px; border-bottom-width: 0px; border-left-width: 0px; border-right-style: solid; border-top-color: rgba(0, 0, 0, 0.2); border-left-color: rgba(0, 0, 0, 0.2); border-right-color: rgba(0, 0, 0, 0.2); border-bottom-color: rgba(0, 0, 0, 0.2); height: 0vh; }
+.paper__curtain--last { border-top-color: rgba(0, 0, 0, 0); border-left-color: rgba(0, 0, 0, 0); border-right-color: rgba(0, 0, 0, 0); border-bottom-color: rgba(0, 0, 0, 0); }
+.paper__slide { height: 100vh; position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px; }
+.paper__image { width: 100%; height: 100%; position: absolute; top: 0px; left: 0px; bottom: 0px; right: 0px; }
+.paper__plate { padding-left: 2.02vw; padding-right: 2.02vw; padding-top: 2.02vw; padding-bottom: 2.02vw; border-top-left-radius: 1.61vw; border-top-right-radius: 1.61vw; border-bottom-left-radius: 1.61vw; border-bottom-right-radius: 1.61vw; width: 32.26vw; backdrop-filter: blur(25px); }
+.paper__description { display: flex; flex-direction: column; row-gap: 0.1vw; grid-row-start: 2; grid-row-end: 2; grid-column-start: 2; grid-column-end: 2; justify-self: end; align-self: end; width: auto; }
+.paper__heading { grid-row-start: 1; grid-row-end: 1; grid-column-start: 1; grid-column-end: 1; width: auto; justify-self: start; align-self: start; }
+.paper__pagination { position: absolute; width: auto; bottom: 2.02vw; left: 0px; right: 0px; display: flex; justify-content: center; flex-direction: row; column-gap: 0.5vw; }
+.paper__pagination-item { width: 8.06vw; height: 0.2vw; }
+.paper { height: 600vh; position: sticky; top: 0px; }
+.paper--static { display: none; }
+.paper__slide-container { height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-top: 4.03vw; padding-bottom: 4.03vw; padding-left: 2.02vw; padding-right: 2.02vw; }
+[data-el="page__heading"] { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+[data-el="paper__slide-container-3"] { opacity: 0; }
+[data-el="paper__slide-container-2"] { opacity: 0; }
+@media (min-width: 1920px) {
+  .paper__description { row-gap: 0.05vw; }
+  .paper__plate { width: 22.4vw; padding-left: 2.08vw; padding-right: 2.08vw; padding-top: 2.08vw; padding-bottom: 2.08vw; }
+  .paper__pagination { bottom: 2.08vw; column-gap: 0.26vw; }
+  .paper__pagination-item { width: 8.33vw; height: 0.1vw; }
+  .paper__slide-container--static { padding-left: 2.08vw; padding-right: 2.08vw; padding-top: 2.08vw; padding-bottom: 2.08vw; }
+  .paper__pagination--static { bottom: 2.08vw; }
+  .paper__slide-container { padding-left: 2.08vw; padding-right: 2.08vw; padding-top: 2.08vw; padding-bottom: 2.08vw; }
+}
+@media (min-width: 1440px) {
+  .paper__description { row-gap: 0.07vw; }
+  .paper__plate { width: 27.78vw; padding-left: 2.08vw; padding-right: 2.08vw; padding-top: 2.08vw; padding-bottom: 2.08vw; border-top-left-radius: 1.11vw; border-top-right-radius: 1.11vw; border-bottom-left-radius: 1.11vw; border-bottom-right-radius: 1.11vw; }
+  .paper__pagination { column-gap: 0.35vw; bottom: 2.78vw; }
+  .paper__pagination-item { height: 0.14vw; width: 8.33vw; }
+  .paper__slide-container--static { padding-left: 2.78vw; padding-right: 2.78vw; padding-top: 2.78vw; padding-bottom: 2.78vw; }
+  .paper__pagination--static { bottom: 2.78vw; }
+  .paper__slide-container { padding-left: 2.78vw; padding-right: 2.78vw; padding-top: 2.78vw; padding-bottom: 2.78vw; }
+}
+@media (max-width: 991px) {
+  .paper { display: none; }
+  .paper__heading--static { display: flex; flex-direction: column; justify-content: center; align-items: center; }
+  .paper__cover--static { height: 72.92vw; display: flex; flex-direction: row; }
+  .paper__slide-container--static { padding-left: 2.08vw; padding-right: 2.08vw; padding-top: 3.17vw; padding-bottom: 2.08vw; display: flex; flex-direction: column; justify-content: space-between; opacity: 1; height: 100%; }
+  .paper__image--static { width: 100%; height: 100%; position: absolute; top: 0px; left: 0px; right: 0px; bottom: 0px; }
+  .paper__slide--static { background-image: linear-gradient(rgba(245, 245, 245, 0) 0%, rgba(245, 245, 245, 0) 100%); }
+  .paper__slider-heading--static { width: 65.36vw; }
+  .paper__description--static { display: flex; flex-direction: column; width: auto; row-gap: 0.13vw; }
+  .paper__plate--static { padding-left: 3.13vw; padding-right: 3.13vw; padding-top: 3.13vw; padding-bottom: 3.13vw; width: 63.15vw; border-top-left-radius: 1.04vw; border-top-right-radius: 1.04vw; border-bottom-left-radius: 1.04vw; border-bottom-right-radius: 1.04vw; backdrop-filter: blur(25px); }
+  .paper__pagination--static { padding-left: 0px; padding-right: 0px; padding-top: 0px; padding-bottom: 0px; row-gap: 0px; column-gap: 0.65vw; bottom: 2.08vw; left: auto; right: 2.08vw; position: absolute; }
+  .paper__pagination-item--static { width: 7.16vw; height: 0.26vw; min-width: auto; min-height: auto; padding-top: 0px; padding-bottom: 0px; padding-left: 0px; padding-right: 0px; background-size: auto; background-image: linear-gradient(rgba(255, 255, 255, 0.4) 0%, rgba(255, 255, 255, 0.4) 100%); background-repeat: no-repeat; background-position: left 0px top 0px; background-attachment: scroll; border-top-left-radius: 0.26vw; border-top-right-radius: 0.26vw; border-bottom-left-radius: 0.26vw; border-bottom-right-radius: 0.26vw; border-top-width: 0px; border-left-width: 0px; border-right-width: 0px; border-bottom-width: 0px; border-top-style: none; border-left-style: none; border-right-style: none; border-bottom-style: none; }
+  .paper--static { display: block; }
+  .paper__slider-list--static { height: 100vh; max-height: 133.33vw; }
+  .paper__image-320--static { display: none; }
+  .paper__slider-control--static { display: none; }
+  .paper__image-480--static { display: none; }
+  .paper__slide-container { padding-left: 2.08vw; padding-right: 2.08vw; padding-top: 4.17vw; padding-bottom: 2.08vw; display: flex; flex-direction: column; justify-content: space-between; opacity: 1; height: 100%; }
+}
+@media (max-width: 767px) {
+  .paper__cover--static { height: 100vh; }
+  .paper__slide-container--static { padding-left: 3.33vw; padding-right: 3.33vw; padding-top: 3.33vw; padding-bottom: 7.08vw; }
+  .paper__slider-heading--static { width: auto; }
+  .paper__description--static { row-gap: 0.21vw; }
+  .paper__plate--static { width: auto; padding-left: 4.17vw; padding-right: 4.17vw; padding-top: 4.17vw; padding-bottom: 3.17vw; border-top-left-radius: 1.67vw; border-top-right-radius: 1.67vw; border-bottom-left-radius: 1.67vw; border-bottom-right-radius: 1.67vw; }
+  .paper__pagination--static { position: absolute; column-gap: 1.04vw; right: 0px; left: 0px; bottom: 3.33vw; justify-content: center; }
+  .paper__pagination-item--static { width: 11.46vw; height: 0.42vw; }
+  .paper__slider-list--static { height: 100vh; max-height: 141.67vw; }
+  .paper__image-480--static { display: flex; width: 100%; height: 100%; position: absolute; top: 0px; left: 0px; bottom: 0px; right: auto; background-size: auto; background-image: none; background-repeat: repeat; background-position: left 0px top 0px; background-attachment: scroll; }
+  .paper__image--static { display: none; }
+  .paper__slide-container { padding-left: 3.33vw; padding-right: 3.33vw; padding-top: 3.33vw; padding-bottom: 7.08vw; }
+}
+@media (max-width: 479px) {
+  .paper__slide-container--static { padding-bottom: 10.63vw; padding-top: 5vw; padding-left: 3.13vw; padding-right: 3.13vw; }
+  .paper__plate--static { padding-left: 6.25vw; padding-right: 6.25vw; padding-top: 6.25vw; padding-bottom: 5.25vw; border-top-left-radius: 2.5vw; border-top-right-radius: 2.5vw; border-bottom-left-radius: 2.5vw; border-bottom-right-radius: 2.5vw; }
+  .paper__description--static { row-gap: 0.31vw; }
+  .paper__pagination--static { bottom: 5vw; column-gap: 1.56vw; }
+  .paper__pagination-item--static { width: 17.19vw; height: 0.63vw; }
+  .paper__slider-list--static { height: 100vh; max-height: 212.5vw; }
+  .paper__image-320--static { width: 100%; height: 100%; position: absolute; left: 0px; right: 0px; bottom: 0px; top: 0px; display: flex; }
+  .paper__image-480--static { display: none; }
+  .paper__slide-container { padding-bottom: 10.63vw; padding-top: 5vw; padding-left: 3.13vw; padding-right: 3.13vw; }
+  [data-el="paper__image--static"] { display: none; }
+}
+@media screen and (not (max-width: 991px)) {
+  [data-el="paper__pagination"] { opacity: 1; }
+  [data-el="page__heading"] { opacity: 1; }
+  [data-el="paper__curtain"] { width: 100%; height: 0vh; transform: translate3D(0px, 0%, 0px); }
+  [data-el="paper__curtain-2"] { width: 100%; height: 0vh; transform: translate3D(0px, 0%, 0px); }
+  [data-el="paper__curtain-3"] { width: 100%; height: 0vh; transform: translate3D(0px, 0%, 0px); }
+  [data-el="paper__curtain-4"] { width: 100%; height: 0vh; transform: translate3D(0px, 0%, 0px); }
+  [data-el="paper__curtain-5"] { width: 100%; height: 0vh; transform: translate3D(0px, 0%, 0px); }
+  [data-el="paper__curtain-6"] { width: 100%; height: 0vh; transform: translate3D(0px, 0%, 0px); }
+  [data-el="paper__slide-container-4"] { opacity: 1; }
+  [data-el="paper__slide-container-3"] { opacity: 0; }
+  [data-el="paper__slide-container-2"] { opacity: 0; }
+  [data-el="paper__slide-container"] { opacity: 0; }
+  [data-el="paper__heading"] { opacity: 1; }
+  [data-el="paper__description"] { opacity: 1; }
+  [data-el="paper__cover"] { background-color: rgb(255, 255, 255); }
+  [data-el="paper__pagination-item"] { background-color: rgb(255, 255, 255); }
+  [data-el="paper__pagination-item-2"] { background-color: rgba(255, 255, 255, 0.4); }
+  [data-el="paper__pagination-item-3"] { background-color: rgba(255, 255, 255, 0.4); }
+  [data-el="paper__pagination-item-4"] { background-color: rgba(255, 255, 255, 0.4); }
+  [data-el="paper__image"] { transform: scale3d(1.4, 1.4, 1.4); opacity: 1; }
+  [data-el="paper__image-2"] { transform: scale3d(1.4, 1.4, 1.4); opacity: 1; }
+  [data-el="paper__image-3"] { transform: scale3d(1.4, 1.4, 1.4); opacity: 1; }
+  [data-el="paper__image-4"] { opacity: 1; transform: scale3d(1, 1, 1); }
+}

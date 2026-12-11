@@ -1,0 +1,105 @@
+/* details, converted from the original design.css */
+.details__wrapper { padding-top: 2.02vw; padding-bottom: 2.02vw; display: flex; flex-direction: column; }
+.details__content-wrapper { display: flex; column-gap: 2.02vw; }
+.details__cards-wrapper { display: flex; flex-direction: column; row-gap: 2.02vw; align-items: flex-end; }
+.details__card { display: flex; flex-direction: column; justify-content: center; align-items: center; overflow-x: hidden; overflow-y: hidden; }
+.details__card-image { height: 100%; width: 100%; position: absolute; }
+.details__text-wrapper { padding-top: 1.6vw; padding-bottom: 1.6vw; padding-left: 2.42vw; padding-right: 2.42vw; width: auto; backdrop-filter: blur(15px); }
+.details__content-wrapper--center { align-items: center; }
+.details__content-wrapper--top { align-items: flex-start; }
+.details__video { height: 100%; width: 100%; position: absolute; }
+.details__video-content { height: 100%; overflow-x: hidden; overflow-y: hidden; display: flex; justify-content: center; align-items: center; border-top-left-radius: 30.24vw; border-top-right-radius: 30.24vw; border-bottom-left-radius: 30.24vw; border-bottom-right-radius: 30.24vw; }
+.details__video-wrapper { height: 100vh; padding-top: 2.02vw; padding-bottom: 2.02vw; }
+.details--static { display: none; }
+.details__video-content--static { height: 100%; overflow-x: hidden; overflow-y: hidden; display: flex; justify-content: center; align-items: center; border-top-left-radius: 30.24vw; border-top-right-radius: 30.24vw; border-bottom-left-radius: 30.24vw; border-bottom-right-radius: 30.24vw; }
+.details__video--static { height: 100%; width: 100%; position: absolute; }
+[data-el="details__video--static"] { object-fit: cover; }
+[data-el="details__video"] { object-fit: cover; }
+[data-el="details__card-image--static-2"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card-image--static-3"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card-image--static-4"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card-image--static-5"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card"] { height: 58.17vw; }
+[data-el="details__card-2"] { height: 19.35vw; width: 23.49vw; border-top-left-radius: 6.05vw; border-top-right-radius: 6.05vw; border-bottom-left-radius: 6.05vw; border-bottom-right-radius: 6.05vw; }
+[data-el="details__card-3"] { height: 59.27vw; width: 44.96vw; border-top-left-radius: 15.12vw; border-top-right-radius: 15.12vw; border-bottom-left-radius: 15.12vw; border-bottom-right-radius: 15.12vw; }
+[data-el="details__card-4"] { height: 66.94vw; width: 71.47vw; }
+[data-el="details__card-5"] { height: 31.25vw; width: 22.48vw; border-top-left-radius: 6.05vw; border-top-right-radius: 6.05vw; border-bottom-left-radius: 6.05vw; border-bottom-right-radius: 6.05vw; }
+[data-el="details__card-image"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card-image-3"] { background-size: cover; background-repeat: no-repeat; background-position: center top 0px; background-attachment: scroll; }
+[data-el="details__card-image-4"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card-image-2"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__card-image-5"] { background-size: cover; background-repeat: no-repeat; background-position: center center; background-attachment: scroll; }
+[data-el="details__cards-wrapper"] { width: 48.99vw; }
+[data-el="details__card-image"] { opacity: 0; transform: scale3d(1.3, 1.3, 1.3); }
+[data-el="details__card-image-2"] { opacity: 0; transform: scale3d(1.3, 1.3, 1.3); }
+[data-el="details__card-image-3"] { opacity: 0; transform: scale3d(1.3, 1.3, 1.3); }
+[data-el="details__video"] { opacity: 0; }
+[data-el="details__card-image-4"] { opacity: 0; transform: scale3d(1.3, 1.3, 1.3); }
+[data-el="details__card-image-5"] { opacity: 0; transform: scale3d(1.3, 1.3, 1.3); }
+@media (min-width: 1920px) {
+  .details__text-wrapper { padding-top: 0.83vw; padding-bottom: 0.83vw; padding-left: 1.25vw; padding-right: 1.25vw; }
+  .details__content-wrapper { column-gap: 1.04vw; }
+  .details__wrapper { padding-top: 2.08vw; padding-bottom: 2.08vw; row-gap: 0vw; }
+  .details__cards-wrapper { row-gap: 1.04vw; width: 47.92vw; }
+  .details__video-content { height: 100%; border-top-left-radius: 31.25vw; border-top-right-radius: 31.25vw; border-bottom-left-radius: 31.25vw; border-bottom-right-radius: 31.25vw; }
+  .details__video-wrapper { padding-top: 1.04vw; padding-bottom: 1.04vw; }
+  [data-el="details__card"] { height: 40.99vw; }
+  [data-el="details__card-2"] { width: 23.44vw; height: 20.47vw; border-top-left-radius: 6.25vw; border-top-right-radius: 6.25vw; border-bottom-left-radius: 6.25vw; border-bottom-right-radius: 6.25vw; }
+  [data-el="details__card-3"] { border-top-left-radius: 15.63vw; border-top-right-radius: 15.63vw; border-bottom-left-radius: 15.63vw; border-bottom-right-radius: 15.63vw; width: 46.88vw; height: 62.5vw; }
+  [data-el="details__card-4"] { width: 71.35vw; height: 46.88vw; }
+  [data-el="details__card-5"] { width: 23.44vw; height: 31.25vw; border-top-left-radius: 6.25vw; border-top-right-radius: 6.25vw; border-bottom-left-radius: 6.25vw; border-bottom-right-radius: 6.25vw; }
+}
+@media (min-width: 1440px) {
+  .details__wrapper { row-gap: 0vw; padding-top: 2.78vw; padding-bottom: 2.78vw; }
+  .details__content-wrapper { column-gap: 1.39vw; }
+  .details__cards-wrapper { width: 47.22vw; row-gap: 1.39vw; }
+  .details__text-wrapper { padding-top: 1.11vw; padding-bottom: 1.11vw; padding-left: 1.67vw; padding-right: 1.67vw; }
+  .details__video-content { border-top-left-radius: 27.78vw; border-top-right-radius: 27.78vw; border-bottom-left-radius: 27.78vw; border-bottom-right-radius: 27.78vw; height: 100%; }
+  .details__video-wrapper { padding-top: 1.39vw; padding-bottom: 1.39vw; }
+  [data-el="details__card-2"] { width: 22.92vw; height: 18.96vw; border-top-left-radius: 5.56vw; border-top-right-radius: 5.56vw; border-bottom-left-radius: 5.56vw; border-bottom-right-radius: 5.56vw; }
+  [data-el="details__card-3"] { height: 60.42vw; width: 45.83vw; border-top-left-radius: 13.89vw; border-top-right-radius: 13.89vw; border-bottom-left-radius: 13.89vw; border-bottom-right-radius: 13.89vw; }
+  [data-el="details__card"] { height: 40.07vw; }
+  [data-el="details__card-5"] { border-top-left-radius: 5.56vw; border-top-right-radius: 5.56vw; border-bottom-left-radius: 5.56vw; border-bottom-right-radius: 5.56vw; width: 22.92vw; height: 29.86vw; }
+  [data-el="details__card-image-4"] { background-size: cover; background-position: center center; }
+  [data-el="details__card-4"] { width: 70.14vw; height: 46.11vw; }
+}
+@media (max-width: 991px) {
+  .details--static { display: block; padding-top: 10.42vw; padding-bottom: 10.42vw; }
+  .details__wrapper--static { display: flex; flex-direction: column; row-gap: 2.08vw; }
+  .details__video-content--static { border-top-left-radius: 13.02vw; border-top-right-radius: 13.02vw; border-bottom-left-radius: 13.02vw; border-bottom-right-radius: 13.02vw; }
+  .details__video-wrapper--static { padding-top: 0vw; padding-bottom: 0vw; height: 126.3vw; }
+  .details__text-wrapper--static { padding-top: 2.2vw; padding-bottom: 2.2vw; padding-left: 3vw; padding-right: 3vw; display: flex; align-items: center; width: auto; justify-content: center; backdrop-filter: blur(15px); }
+  .details__card--static { display: flex; flex-direction: column; justify-content: center; align-items: center; overflow-x: hidden; overflow-y: hidden; }
+  .details__card-image--static { height: 100%; position: absolute; top: 0px; }
+  [data-el="details__card-image--static"] { background-position: center center; background-size: cover; }
+  [data-el="details__card--static-2"] { border-top-left-radius: 13020.83vw; border-top-right-radius: 13020.83vw; border-bottom-left-radius: 13020.83vw; border-bottom-right-radius: 13020.83vw; height: 126.3vw; }
+  [data-el="details__card--static"] { height: 78.13vw; }
+  [data-el="details__card--static-3"] { border-top-left-radius: 13.02vw; border-top-right-radius: 13.02vw; border-bottom-left-radius: 13.02vw; border-bottom-right-radius: 13.02vw; height: 65.1vw; }
+  [data-el="details__card--static-4"] { height: 78.13vw; }
+  [data-el="details__card--static-5"] { border-top-left-radius: 13.02vw; border-top-right-radius: 13.02vw; border-bottom-left-radius: 13.02vw; border-bottom-right-radius: 13.02vw; height: 65.1vw; }
+  [data-el="details"] { display: none; }
+}
+@media (max-width: 767px) {
+  .details__text-wrapper--static { padding-top: 2.5vw; padding-bottom: 2.5vw; padding-left: 3.4vw; padding-right: 3.4vw; }
+  .details--static { padding-top: 12.5vw; padding-bottom: 12.5vw; }
+  .details__wrapper--static { row-gap: 3.33vw; }
+  .details__video-wrapper--static { height: 104.17vw; }
+  .details__video-content--static { border-top-left-radius: 20.83vw; border-top-right-radius: 20.83vw; border-bottom-left-radius: 20.83vw; border-bottom-right-radius: 20.83vw; }
+  [data-el="details__card--static"] { height: 66.67vw; }
+  [data-el="details__card--static-2"] { height: 104.17vw; border-top-left-radius: 13020.83vw; border-top-right-radius: 13020.83vw; border-bottom-left-radius: 13020.83vw; border-bottom-right-radius: 13020.83vw; }
+  [data-el="details__card--static-3"] { border-top-left-radius: 20.83vw; border-top-right-radius: 20.83vw; border-bottom-left-radius: 20.83vw; border-bottom-right-radius: 20.83vw; height: 52.08vw; }
+  [data-el="details__card--static-4"] { height: 66.67vw; }
+  [data-el="details__card--static-5"] { height: 52.08vw; border-top-left-radius: 20.83vw; border-top-right-radius: 20.83vw; border-bottom-left-radius: 20.83vw; border-bottom-right-radius: 20.83vw; }
+}
+@media (max-width: 479px) {
+  .details__text-wrapper--static { padding-top: 3.75vw; padding-bottom: 3.75vw; padding-left: 5vw; padding-right: 5vw; }
+  .details__wrapper--static { row-gap: 5vw; }
+  .details--static { padding-top: 18.75vw; padding-bottom: 18.75vw; }
+  .details__video-wrapper--static { height: 156.25vw; }
+  .details__video-content--static { border-top-left-radius: 31.25vw; border-top-right-radius: 31.25vw; border-bottom-left-radius: 31.25vw; border-bottom-right-radius: 31.25vw; }
+  [data-el="details__card--static"] { height: 100vw; }
+  [data-el="details__card--static-2"] { height: 156.25vw; }
+  [data-el="details__card--static-3"] { height: 78.13vw; border-top-left-radius: 31.25vw; border-top-right-radius: 31.25vw; border-bottom-left-radius: 31.25vw; border-bottom-right-radius: 31.25vw; }
+  [data-el="details__card--static-5"] { height: 78.13vw; border-top-left-radius: 31.25vw; border-top-right-radius: 31.25vw; border-bottom-left-radius: 31.25vw; border-bottom-right-radius: 31.25vw; }
+  [data-el="details__card--static-4"] { height: 100vw; }
+}

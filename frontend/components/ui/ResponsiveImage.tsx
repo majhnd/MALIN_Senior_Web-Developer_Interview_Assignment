@@ -16,6 +16,7 @@ interface Props {
   sizes?: string;
   priority?: boolean;
   alt?: string;
+  elAttr?: string;
 }
 
 function propsFor(media: Media, alt: string, sizes: string, priority: boolean) {
@@ -33,7 +34,7 @@ function propsFor(media: Media, alt: string, sizes: string, priority: boolean) {
 }
 
 // different crop per breakpoint, missing ones fall back to the next size up
-export function ResponsiveImage({ image, className, sizes = '100vw', priority = false, alt }: Props) {
+export function ResponsiveImage({ image, className, sizes = '100vw', priority = false, alt, elAttr }: Props) {
   if (!image?.desktop) return null;
   const altText = alt ?? image.alt ?? image.desktop.alternativeText ?? '';
   const fallback = image.tablet ?? image.desktop;
@@ -50,7 +51,7 @@ export function ResponsiveImage({ image, className, sizes = '100vw', priority = 
         <source key={s.media} media={s.media} srcSet={s.srcSet} sizes={s.sizes} />
       ))}
       {/* eslint-disable-next-line jsx-a11y/alt-text */}
-      <img {...imgProps} srcSet={srcSet} className={className} />
+      <img {...imgProps} srcSet={srcSet} className={className} data-el={elAttr} />
     </picture>
   );
 }
@@ -61,15 +62,17 @@ export function StrapiImage({
   sizes = '100vw',
   alt,
   priority = false,
+  elAttr,
 }: {
   media: Media | null | undefined;
   className?: string;
   sizes?: string;
   alt?: string;
   priority?: boolean;
+  elAttr?: string;
 }) {
   if (!media) return null;
   const props = propsFor(media, alt ?? media.alternativeText ?? '', sizes, priority);
   // eslint-disable-next-line @next/next/no-img-element, jsx-a11y/alt-text
-  return <img {...props} className={className} />;
+  return <img {...props} className={className} data-el={elAttr} />;
 }
