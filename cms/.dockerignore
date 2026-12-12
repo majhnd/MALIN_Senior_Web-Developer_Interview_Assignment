@@ -1,0 +1,13 @@
+node_modules
+.tmp
+.env
+.env.*
+!.env.example
+.seed-cache
+dist
+.strapi
+.cache
+build
+public/uploads/*
+!public/uploads/.gitkeep
+*.log
