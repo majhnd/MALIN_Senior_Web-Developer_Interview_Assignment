@@ -3,6 +3,8 @@ FROM node:22-bookworm-slim AS build
 WORKDIR /app
 ENV NODE_ENV=production
 COPY package.json package-lock.json ./
+# postinstall needs this before npm ci
+COPY scripts/patch-koa-session.js scripts/
 RUN npm ci --include=dev
 COPY . .
 RUN npm run build && npm prune --omit=dev

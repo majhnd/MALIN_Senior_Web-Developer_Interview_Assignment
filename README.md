@@ -116,14 +116,16 @@ within a few seconds.
 
 ## About npm audit
 
-I pinned some sub-dependencies with `overrides` in both package.json files (tar, glob, minimatch, koa-body,
-@hono/node-server and css-what in the cms, postcss in the frontend). The frontend audit is clean now.
+Both apps come back with 0 vulnerabilities. Strapi and Next were already on their latest versions, all the
+warnings were coming from sub-dependencies, so I pinned patched versions with `overrides` in the package.json
+files instead of running `npm audit fix --force` (that one wants to downgrade Strapi to 5.40).
 
-The cms still shows some warnings that I couldn't fix without breaking Strapi:
-- `react-router` v6. Strapi's admin is built on it and the fixes are only in v7. It only affects the admin
-  panel, not the public site.
-- `zod` 3 under `koa-session`. koa-session still uses the zod 3 API, I tried forcing zod 4 and the build broke.
-  It only uses zod to check its own config anyway.
-- `glob` 7 under `broadcast-channel` (from react-query 3 in users-permissions), which doesn't run on the server.
-
-The rest of the Strapi packages in the report are only listed because they depend on one of those.
+A couple of these needed a bit more than a version bump:
+- Strapi's admin declares `react-router-dom` v6, but every v6 release is flagged. v7 kept the v6 api, so I moved
+  it to v7 and clicked through the admin (content manager, media library, settings, content-type builder) to
+  make sure nothing broke.
+- `koa-session` is still written against zod 3, which is flagged too. I force zod 4 for it and
+  `cms/scripts/patch-koa-session.js` (runs on postinstall) points it at `zod/v3`, the old api that ships inside
+  zod 4. That script can go once koa-session moves to zod 4.
+- `broadcast-channel` (from react-query in users-permissions) pulled in an old rimraf/glob. It only uses rimraf
+  in its node code, which isn't part of the admin bundle, so a newer rimraf is fine there.
