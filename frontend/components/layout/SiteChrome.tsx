@@ -4,6 +4,7 @@ import { Header } from './Header';
 import { MobileMenu } from './MobileMenu';
 import { Preloader } from './Preloader';
 import { SmoothScroll } from './SmoothScroll';
+import { TeamPopup } from './TeamPopup';
 import { MotionEngine } from '@/components/motion/MotionEngine';
 import { ScrambleText } from '@/components/motion/ScrambleText';
 
@@ -16,7 +17,7 @@ export function SiteChrome({ home, children }: { home: HomePage; children: React
         <Header data={home.header} />
         {preload > 0 && <Preloader durationMs={preload} />}
         <main>{children}</main>
-        <footer className="footer-placeholder" />
+        <TeamPopup footer={home.footer} />
       </div>
       <SmoothScroll lockMs={preload ? preload + 1200 : 0} />
       <MotionEngine />

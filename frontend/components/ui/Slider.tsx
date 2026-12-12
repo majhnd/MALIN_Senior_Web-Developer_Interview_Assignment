@@ -19,7 +19,7 @@ interface Props {
   children: React.ReactNode;
   label: string;
   classes?: SliderClasses;
-  // string = same data-el for all, function = one each
+  // string = same data-el for all, array = one each
   els?: { root?: string; slide?: Naming; dot?: Naming; prev?: string; next?: string };
   effect?: 'slide' | 'fade';
   loop?: boolean;
@@ -27,8 +27,8 @@ interface Props {
   onChange?: (index: number) => void;
 }
 
-type Naming = string | ((i: number) => string);
-const nameOf = (n: Naming | undefined, i: number) => (typeof n === 'function' ? n(i) : n);
+type Naming = string | string[];
+const nameOf = (n: Naming | undefined, i: number) => (Array.isArray(n) ? n[i] : n);
 
 // mobile slider (swipe/arrows/dots). markup matches the original so the ref css just works
 export function Slider({ children, label, classes = {}, els = {}, effect = 'slide', loop = false, speedMs = 400, onChange }: Props) {

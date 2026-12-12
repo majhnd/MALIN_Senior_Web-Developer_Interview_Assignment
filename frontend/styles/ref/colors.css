@@ -49,7 +49,7 @@
 [data-el="section-colors__text-wrapper--static-3"] { padding-left: 16.63vw; }
 [data-el="section-colors__text-wrapper2--static-3__p"] { color: rgba(94, 21, 80, 1); }
 [data-el="section-colors__text-wrapper2--static-3"] { padding-right: 19.96vw; }
-[data-el="section-colors"] { height: 710px; z-index: 2; }
+[data-el="section-colors"] { z-index: 2; }
 [data-el="section-colors__img-wrapper--static-6"] { width: 100%; }
 [data-el="section-colors__text-wrapper__p"] { color: rgba(255, 255, 255, 1); }
 [data-el="section-colors__text-wrapper"] { padding-left: 19.35vw; }

@@ -4,6 +4,7 @@ import { SITE_URL } from '@/lib/site';
 import { buildJsonLd } from '@/lib/jsonld';
 import { SectionRenderer } from '@/components/SectionRenderer';
 import { SiteChrome } from '@/components/layout/SiteChrome';
+import { Footer } from '@/components/layout/Footer';
 
 // fallback, publish revalidates straight away
 export const revalidate = 300;
@@ -57,7 +58,7 @@ export default async function HomePage() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(buildJsonLd(home)).replace(/</g, '\\u003c') }}
       />
       <SiteChrome home={home}>
-        <SectionRenderer sections={home.sections} />
+        <SectionRenderer sections={home.sections} footer={<Footer data={home.footer} />} />
       </SiteChrome>
     </>
   );

@@ -80,3 +80,18 @@ html.is-menu-open, html.is-menu-open body { overflow: hidden; }
 .reveal-char { transition: color 0.15s linear; }
 .paper__slide-inner { display: contents; }
 .who__text1, [data-reveal] { display: inline-block !important; }
+
+/* bg images, see lib/bg.ts */
+.bg-art { background-image: var(--bg-d); }
+@media (min-width: 1440px) { .bg-art { background-image: var(--bg-l, var(--bg-d)); } }
+@media (min-width: 1920px) { .bg-art { background-image: var(--bg-xl, var(--bg-l, var(--bg-d))); } }
+@media (max-width: 991px) { .bg-art { background-image: var(--bg-t, var(--bg-d)); } }
+@media (max-width: 767px) { .bg-art { background-image: var(--bg-ml, var(--bg-t, var(--bg-d))); } }
+@media (max-width: 479px) { .bg-art { background-image: var(--bg-m, var(--bg-ml, var(--bg-t, var(--bg-d)))); } }
+.section-colors__slider .slider__slide { height: 100%; }
+html.is-modal-open, html.is-modal-open body { overflow: hidden; }
+.footer-popup__list { position: absolute; }
+.pop-up__inside-close-button svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.footer-popup__close { color: #fff; }
+/* these don't wrap on the original either */
+.section-colors .large-text--3, .section-colors--static .large-text--3, .footer__design-team .footer-link--gray { white-space: pre; }

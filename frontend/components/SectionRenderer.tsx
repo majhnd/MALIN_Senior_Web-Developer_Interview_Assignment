@@ -3,9 +3,9 @@ import { HeroDesktop, HeroStatic } from './sections/Hero';
 import { SpecsDesktop, SpecsStatic, SpecsTransition } from './sections/Specifications';
 import { AudienceDesktop, AudienceStatic, AudienceTransition } from './sections/Audience';
 import { PaperDesktop, PaperStatic } from './sections/PaperScenes';
-import { InsideBox } from './sections/InsideBox';
-import { Details } from './sections/Details';
-import { Colors } from './sections/Colors';
+import { InsideDesktop, InsideStatic, InsideTransition } from './sections/InsideBox';
+import { DetailsDesktop, DetailsStatic } from './sections/Details';
+import { ColorsDesktop, ColorsStatic } from './sections/Colors';
 
 type Of<T extends Section['__component']> = Extract<Section, { __component: T }>;
 
@@ -21,6 +21,8 @@ export function SectionRenderer({ sections, footer }: { sections: Section[]; foo
   const specs = pick(sections, 'sections.specifications');
   const audience = pick(sections, 'sections.audience');
   const paper = pick(sections, 'sections.paper-scenes');
+  const inside = pick(sections, 'sections.inside-box');
+  const details = pick(sections, 'sections.details');
   const colors = pick(sections, 'sections.colors');
 
   return (
@@ -37,8 +39,11 @@ export function SectionRenderer({ sections, footer }: { sections: Section[]; foo
         {audience && <AudienceDesktop data={audience} />}
         <div className="div sticky-wrapper" data-el="sticky-wrapper" data-anchor={paper?.anchorId || undefined}>
           {paper && <PaperDesktop data={paper} />}
+          {inside && <InsideTransition data={inside} />}
         </div>
       </div>
+      {inside && <InsideDesktop data={inside} />}
+      {details && <DetailsDesktop data={details} />}
 
       {/* mobile / tablet */}
       {sections.map((section) => {
@@ -53,11 +58,11 @@ export function SectionRenderer({ sections, footer }: { sections: Section[]; foo
           case 'sections.paper-scenes':
             return <PaperStatic key={key} data={section} />;
           case 'sections.inside-box':
-            return <InsideBox key={key} data={section} />;
+            return <InsideStatic key={key} data={section} />;
           case 'sections.details':
-            return <Details key={key} data={section} />;
+            return <DetailsStatic key={key} data={section} />;
           case 'sections.colors':
-            return null;
+            return <ColorsStatic key={key} data={section} />;
           default:
             return null;
         }
@@ -65,7 +70,7 @@ export function SectionRenderer({ sections, footer }: { sections: Section[]; foo
 
       {/* colours + footer share a wrapper */}
       <div className="div scroll-wrapper" data-el="scroll-wrapper">
-        {colors && <Colors data={colors} />}
+        {colors && <ColorsDesktop data={colors} />}
         {footer}
       </div>
     </>
