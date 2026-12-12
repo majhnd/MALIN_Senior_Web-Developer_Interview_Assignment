@@ -95,3 +95,12 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
 .footer-popup__close { color: #fff; }
 /* these don't wrap on the original either */
 .section-colors .large-text--3, .section-colors--static .large-text--3, .footer__design-team .footer-link--gray { white-space: pre; }
+
+/* signup popup */
+.popup__close { align-self: center; background: none; cursor: pointer; padding: 0; font-family: inherit; }
+.popup__input { outline: none; color: #000; }
+.popup__input:focus-visible { border-bottom-color: #000; }
+.popup__input::placeholder { color: rgba(0, 0, 0, 0.4); }
+.popup__button[disabled] { cursor: progress; opacity: 0.7; }
+.popup__button .text-button { color: #fff; }
+.form__field.is-error .error-text { display: flex; }
