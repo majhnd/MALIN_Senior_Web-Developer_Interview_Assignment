@@ -110,7 +110,7 @@ function vars(effect: Effect, kf: Keyframe): gsap.TweenVars {
 
 const $all = (name: string) => Array.from(document.querySelectorAll<HTMLElement>(`[data-el="${name}"]`));
 
-function buildScroll(anim: Animation, cfg: MediaParams, layers: string[]) {
+function buildScroll(anim: Animation, cfg: MediaParams, layers: string[], reduced = false) {
   const targets = $all(anim.target);
   const trigger = cfg.triggerElement ? $all(cfg.triggerElement)[0] : targets[0];
   if (!targets.length || !trigger) return;
@@ -122,7 +122,7 @@ function buildScroll(anim: Animation, cfg: MediaParams, layers: string[]) {
       trigger,
       start: `${at(cfg.startPosition, cfg.startOffset)} ${cfg.scrollerStartOffset ?? '0%'}`,
       end: `${at(cfg.endPosition, cfg.endOffset)} ${cfg.scrollerEndOffset ?? '0%'}`,
-      scrub: cfg.smoothing ? cfg.smoothing : true,
+      scrub: cfg.smoothing && !reduced ? cfg.smoothing : true,
       invalidateOnRefresh: true,
     },
   });
@@ -170,15 +170,16 @@ function buildAppear(anim: Animation, cfg: MediaParams, layers: string[]) {
 export function MotionEngine() {
   useEffect(() => {
     gsap.registerPlugin(ScrollTrigger);
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    // reduced motion: keep scrubbed scenes (content depends on them) but no smoothing, skip appear anims
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
     const mm = gsap.matchMedia();
     const setup = (layers: string[]) => () => {
       for (const anim of ANIMATIONS) {
         const cfg = mergeMedia(anim, layers);
         if (!cfg) continue;
-        if (anim.trigger === 'scroll_transform') buildScroll(anim, cfg, layers);
-        else buildAppear(anim, cfg, layers);
+        if (anim.trigger === 'scroll_transform') buildScroll(anim, cfg, layers, reduced);
+        else if (!reduced) buildAppear(anim, cfg, layers);
       }
       // heights change once images/fonts load
       const refresh = () => ScrollTrigger.refresh();

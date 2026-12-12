@@ -1,20 +1,23 @@
 import { getImageProps } from 'next/image';
+import { preload } from 'react-dom';
 import type { Media, ResponsiveImage as ResponsiveImageData } from '@/lib/types';
 
 // first matching <source> wins
 const BREAKPOINTS = [
-  { media: '(min-width: 1920px)', pick: (i: ResponsiveImageData) => i.desktopXL ?? i.desktopLarge ?? i.desktop },
-  { media: '(min-width: 1440px)', pick: (i: ResponsiveImageData) => i.desktopLarge ?? i.desktop },
-  { media: '(min-width: 992px)', pick: (i: ResponsiveImageData) => i.desktop },
-  { media: '(max-width: 479px)', pick: (i: ResponsiveImageData) => i.mobile ?? i.mobileLarge ?? i.tablet ?? i.desktop },
-  { media: '(max-width: 767px)', pick: (i: ResponsiveImageData) => i.mobileLarge ?? i.tablet ?? i.desktop },
+  // range is only used for the preload hints
+  { media: '(min-width: 1920px)', range: '(min-width: 1920px)', pick: (i: ResponsiveImageData) => i.desktopXL ?? i.desktopLarge ?? i.desktop },
+  { media: '(min-width: 1440px)', range: '(min-width: 1440px) and (max-width: 1919px)', pick: (i: ResponsiveImageData) => i.desktopLarge ?? i.desktop },
+  { media: '(min-width: 992px)', range: '(min-width: 992px) and (max-width: 1439px)', pick: (i: ResponsiveImageData) => i.desktop },
+  { media: '(max-width: 479px)', range: '(max-width: 479px)', pick: (i: ResponsiveImageData) => i.mobile ?? i.mobileLarge ?? i.tablet ?? i.desktop },
+  { media: '(max-width: 767px)', range: '(min-width: 480px) and (max-width: 767px)', pick: (i: ResponsiveImageData) => i.mobileLarge ?? i.tablet ?? i.desktop },
 ] as const;
 
 interface Props {
   image: ResponsiveImageData | null | undefined;
   className?: string;
   sizes?: string;
-  priority?: boolean;
+  // 'mobile' = only preload the <992 crops
+  priority?: boolean | 'mobile';
   alt?: string;
   elAttr?: string;
 }
@@ -38,12 +41,30 @@ export function ResponsiveImage({ image, className, sizes = '100vw', priority = 
   if (!image?.desktop) return null;
   const altText = alt ?? image.alt ?? image.desktop.alternativeText ?? '';
   const fallback = image.tablet ?? image.desktop;
-  const sources = BREAKPOINTS.map(({ media, pick }) => {
+  const sources = BREAKPOINTS.map(({ media, range, pick }) => {
     const m = pick(image);
-    return m ? { media, ...propsFor(m, altText, sizes, false) } : null;
-  }).filter(Boolean) as { media: string; srcSet?: string; sizes?: string }[];
+    return m ? { media, range, ...propsFor(m, altText, sizes, false) } : null;
+  }).filter(Boolean) as { media: string; range: string; src: string; srcSet?: string; sizes?: string }[];
 
-  const { srcSet, ...imgProps } = propsFor(fallback, altText, sizes, priority);
+  const { srcSet, ...imgProps } = propsFor(fallback, altText, sizes, !!priority);
+
+  // preload the right crop per screen size so phones don't grab the desktop one
+  if (priority) {
+    // react dedupes same srcset, so merge the media queries
+    const hints = new Map<string, { href: string; sizes?: string; media: string[] }>();
+    const add = (href: string, media: string, set?: string, sz?: string) => {
+      if (priority === 'mobile' && /min-width: (992|1440|1920)px/.test(media)) return;
+      const key = set ?? href;
+      const h = hints.get(key) ?? { href, sizes: sz, media: [] };
+      h.media.push(media);
+      hints.set(key, h);
+    };
+    for (const s of sources) add(s.src, s.range, s.srcSet, s.sizes);
+    add(imgProps.src as string, '(min-width: 768px) and (max-width: 991px)', srcSet, imgProps.sizes);
+    for (const [set, h] of hints) {
+      preload(h.href, { as: 'image', fetchPriority: 'high', imageSrcSet: set === h.href ? undefined : set, imageSizes: h.sizes, media: h.media.join(', ') });
+    }
+  }
 
   return (
     <picture>

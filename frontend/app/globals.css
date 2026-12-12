@@ -11,6 +11,7 @@ body {
   overflow-x: clip;
 }
 h1, h2, h3, h4, p { margin: 0; font-weight: inherit; font-size: inherit; }
+figure, figcaption { margin: 0; }
 a { color: inherit; }
 img, video { max-width: none; }
 button { font: inherit; }
@@ -104,3 +105,4 @@ html.is-modal-open, html.is-modal-open body { overflow: hidden; }
 .popup__button[disabled] { cursor: progress; opacity: 0.7; }
 .popup__button .text-button { color: #fff; }
 .form__field.is-error .error-text { display: flex; }
+html.js .bg-art:not([data-bg-ready]) { background-image: none !important; }

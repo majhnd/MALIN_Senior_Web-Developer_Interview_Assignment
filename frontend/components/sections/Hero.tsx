@@ -25,7 +25,7 @@ export function HeroStatic({ data }: { data: HeroSection }) {
         <div className="div cover__wrapper--static" data-el="cover__wrapper--static">
           {data.image && (
             <div className="image cover__img--static" data-el="cover__img--static">
-              <ResponsiveImage image={data.image} className="image__img" sizes="30vw" priority elAttr="image__img-10" />
+              <ResponsiveImage image={data.image} className="image__img" sizes="(max-width: 479px) 70vw, 45vw" priority="mobile" elAttr="image__img-10" />
             </div>
           )}
           <div className="div cover__headline-wrapper--static" data-el="cover__headline-wrapper--static" role="heading" aria-level={1}>
