@@ -4,7 +4,7 @@ import { HeroPen } from './HeroPen';
 
 export function HeroDesktop({ data }: { data: HeroSection }) {
   return (
-    <section className="section cover bc--main-radial" data-el="cover">
+    <section className="section cover bc--main-radial" data-el="cover" data-anchor={data.anchorId || undefined}>
       <div className="div cover__camera" data-el="cover__camera">
         {data.penAnimation && <HeroPen src={data.penAnimation.url} />}
         <div className="div cover__wrapper" data-el="cover__wrapper">
@@ -20,7 +20,7 @@ export function HeroDesktop({ data }: { data: HeroSection }) {
 
 export function HeroStatic({ data }: { data: HeroSection }) {
   return (
-    <section className="section cover--static bc--main-radial" data-el="cover--static" data-header-theme="light">
+    <section className="section cover--static bc--main-radial" data-el="cover--static" data-header-theme="light" data-anchor={data.anchorId || undefined}>
       <div className="container container--primary" data-el="container--primary-6">
         <div className="div cover__wrapper--static" data-el="cover__wrapper--static">
           {data.image && (

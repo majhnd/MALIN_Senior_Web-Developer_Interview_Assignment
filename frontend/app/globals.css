@@ -8,7 +8,7 @@ body {
   background: #fff;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 h1, h2, h3, h4, p { margin: 0; font-weight: inherit; font-size: inherit; }
 a { color: inherit; }
@@ -75,3 +75,8 @@ html.is-menu-open, html.is-menu-open body { overflow: hidden; }
 
 .root { position: relative; }
 @media (max-width: 991px) { .black-bg__wrapper { background: none; } }
+
+/* char reveal */
+.reveal-char { transition: color 0.15s linear; }
+.paper__slide-inner { display: contents; }
+.who__text1, [data-reveal] { display: inline-block !important; }

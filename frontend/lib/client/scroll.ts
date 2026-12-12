@@ -17,17 +17,14 @@ export function scrollToAnchor(anchor: string) {
   if (!target) return false;
 
   const lenis = window.__lenis;
-  lenis?.stop();
   const top = target.getBoundingClientRect().top + window.scrollY;
-  window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
+  if (lenis) lenis.scrollTo(top, { immediate: true, force: true });
+  else window.scrollTo({ top, behavior: 'instant' as ScrollBehavior });
   history.replaceState(null, '', `#${anchor}`);
-  requestAnimationFrame(() =>
-    requestAnimationFrame(async () => {
-      const { ScrollTrigger } = await import('gsap/ScrollTrigger');
-      ScrollTrigger.refresh();
-      lenis?.start();
-    }),
-  );
+  requestAnimationFrame(async () => {
+    const { ScrollTrigger } = await import('gsap/ScrollTrigger');
+    ScrollTrigger.update();
+  });
   return true;
 }
 

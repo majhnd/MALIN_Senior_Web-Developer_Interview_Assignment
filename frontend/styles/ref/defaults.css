@@ -21,3 +21,17 @@
 
 .form__input { cursor: text; background-color: transparent; border: 1px solid #eee; border-radius: 3px; flex-shrink: 1; width: 100%; height: 35px; padding-left: 10px; padding-right: 10px; display: block; font: inherit; color: inherit; outline: none; }
 .submit_button { cursor: pointer; vertical-align: top; color: #fff; border: 0; border-radius: 3px; justify-content: center; align-items: center; padding: 9px 18px; text-decoration: none; display: flex; position: relative; font: inherit; }
+
+/* slider */
+.slider { width: 100%; overflow: hidden; outline: none; }
+.slider__wrapper { position: relative; overflow: hidden; }
+.slider__list { flex-direction: row; align-items: flex-start; height: 250px; display: flex; user-select: none; }
+.slider__slide { flex-shrink: 0; width: 100%; height: 100%; position: relative; }
+.slider__arrows { z-index: 5; pointer-events: none; display: flex; position: absolute; inset: 0; }
+.slider__arrow-prev, .slider__arrow-next { pointer-events: auto; background: transparent center no-repeat; border: 0; justify-content: center; align-items: center; width: 30px; height: 30px; margin-top: -15px; padding: 0; display: flex; position: absolute; top: 50%; cursor: pointer; }
+.slider__arrow-prev { left: 0; }
+.slider__arrow-next { right: 0; }
+.slider__pagination { pointer-events: auto; margin: auto auto 10px; }
+.slider__pages { display: none; }
+.slider__bullets { flex-wrap: wrap; gap: 5px; padding: 5px; display: flex; }
+.slider__dot { cursor: pointer; border: 1px solid #333; border-radius: 50%; min-width: 8px; min-height: 8px; padding: 3px; background: none; }
