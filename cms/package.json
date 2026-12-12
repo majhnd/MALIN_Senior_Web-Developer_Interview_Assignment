@@ -40,5 +40,14 @@
   "strapi": {
     "uuid": "fee6bbcc-a9c0-4e71-929e-6f84c5e36b56",
     "installId": "7080d834826e7be651c100e1e465b6b2d4b1124b51a1cef673160f30744cf739"
+  },
+  "overrides": {
+    "tar": "^8.1.8",
+    "minimatch@10.2.6": "^11.0.12",
+    "minimatch@11.0.8": "^11.0.12",
+    "glob@13.0.7": "^14.0.9",
+    "css-what": "^8.1.0",
+    "@hono/node-server": "^2.1.11",
+    "koa-body": "^8.0.1"
   }
 }

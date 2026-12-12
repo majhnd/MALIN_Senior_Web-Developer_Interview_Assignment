@@ -95,3 +95,16 @@ Content Manager -> Home page. Change things, hit Publish, and the site updates w
 - Signup popup: all the copy including the error/success messages
 - SEO: title, description, keywords, share image, canonical, indexing on/off
 - Signups are under Collection types -> Subscriber
+
+## npm audit
+
+Some transitive deps are pinned with `overrides` in both package.json files (tar, glob, minimatch, koa-body,
+@hono/node-server, css-what in the cms, postcss in the frontend). Frontend audit is clean.
+
+The cms still shows warnings for two things I can't fix without breaking Strapi:
+- `react-router` v6 - Strapi's admin is built on it and the fixes are only in v7. Admin-only, not the public site.
+- `zod` 3 under `koa-session` - koa-session still uses the zod 3 API (tried forcing zod 4, the build breaks).
+  It only validates its own config.
+- plus `glob` 7 under `broadcast-channel` (react-query 3 in users-permissions), not used on the server.
+
+All the other Strapi packages in the report are just flagged because they depend on those.
