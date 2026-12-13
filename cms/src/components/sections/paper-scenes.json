@@ -2,13 +2,16 @@
   "collectionName": "components_sections_paper_scenes",
   "info": {
     "displayName": "Smart paper scenes",
-    "icon": "layer"
+    "icon": "layer",
+    "description": "Smart paper slider with scene pictures"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "about"
     },
     "titleLineOne": {
       "type": "string",

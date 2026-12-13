@@ -2,7 +2,8 @@
   "collectionName": "components_shared_nav_link",
   "info": {
     "displayName": "Nav link",
-    "icon": "arrowRight"
+    "icon": "arrowRight",
+    "description": "A menu link that scrolls to a section of the page"
   },
   "options": {},
   "attributes": {
@@ -10,10 +11,19 @@
       "type": "string",
       "required": true
     },
-    "anchor": {
-      "type": "string",
+    "section": {
+      "type": "enumeration",
       "required": true,
-      "regex": "^[a-z0-9-]+$"
+      "enum": [
+        "specifications",
+        "audience",
+        "paperScenes",
+        "insideBox",
+        "details",
+        "colors",
+        "hero"
+      ],
+      "default": "specifications"
     }
   }
 }

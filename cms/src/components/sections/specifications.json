@@ -2,13 +2,16 @@
   "collectionName": "components_sections_specifications",
   "info": {
     "displayName": "Specifications",
-    "icon": "bulletList"
+    "icon": "bulletList",
+    "description": "Three glass cards with the pen behind them"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "specifications"
     },
     "titleLineOne": {
       "type": "string",

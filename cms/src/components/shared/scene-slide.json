@@ -2,7 +2,8 @@
   "collectionName": "components_shared_scene_slide",
   "info": {
     "displayName": "Scene slide",
-    "icon": "picture"
+    "icon": "picture",
+    "description": "One slide in the smart paper slider"
   },
   "options": {},
   "attributes": {

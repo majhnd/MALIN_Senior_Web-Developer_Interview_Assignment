@@ -2,13 +2,16 @@
   "collectionName": "components_sections_details",
   "info": {
     "displayName": "Pen details",
-    "icon": "search"
+    "icon": "search",
+    "description": "Close-up detail cards and the pen video"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "details"
     },
     "cards": {
       "type": "component",

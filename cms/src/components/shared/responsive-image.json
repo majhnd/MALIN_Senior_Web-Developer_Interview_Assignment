@@ -2,7 +2,8 @@
   "collectionName": "components_shared_responsive_image",
   "info": {
     "displayName": "Responsive image",
-    "icon": "picture"
+    "icon": "picture",
+    "description": "One picture per screen size. Only Desktop is required, smaller sizes fall back to the next bigger one"
   },
   "options": {},
   "attributes": {

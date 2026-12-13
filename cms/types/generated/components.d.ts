@@ -3,6 +3,7 @@ import type { Schema, Struct } from '@strapi/strapi';
 export interface LayoutFooter extends Struct.ComponentSchema {
   collectionName: 'components_layout_footer';
   info: {
+    description: 'Bottom of the page: statement, links, credits and the team popup';
     displayName: 'Footer';
     icon: 'apps';
   };
@@ -24,6 +25,7 @@ export interface LayoutFooter extends Struct.ComponentSchema {
 export interface LayoutHeader extends Struct.ComponentSchema {
   collectionName: 'components_layout_header';
   info: {
+    description: 'Top bar: logo, menu links, order button and the menu image';
     displayName: 'Header';
     icon: 'apps';
   };
@@ -39,11 +41,12 @@ export interface LayoutHeader extends Struct.ComponentSchema {
 export interface LayoutOrderButton extends Struct.ComponentSchema {
   collectionName: 'components_layout_order_button';
   info: {
+    description: 'The Order button and the price shown next to it';
     displayName: 'Order button';
     icon: 'shoppingCart';
   };
   attributes: {
-    currency: Schema.Attribute.String &
+    currency: Schema.Attribute.Enumeration<['USD', 'EUR', 'GBP']> &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'USD'>;
     currencySymbol: Schema.Attribute.String &
@@ -59,6 +62,7 @@ export interface LayoutOrderButton extends Struct.ComponentSchema {
 export interface LayoutPreloader extends Struct.ComponentSchema {
   collectionName: 'components_layout_preloader';
   info: {
+    description: 'Black intro screen shown while the page loads';
     displayName: 'Preloader';
     icon: 'clock';
   };
@@ -79,6 +83,7 @@ export interface LayoutPreloader extends Struct.ComponentSchema {
 export interface LayoutSignupPopup extends Struct.ComponentSchema {
   collectionName: 'components_layout_signup_popup';
   info: {
+    description: 'The Stay ahead email popup and its messages';
     displayName: 'Sign-up popup';
     icon: 'envelop';
   };
@@ -99,11 +104,14 @@ export interface LayoutSignupPopup extends Struct.ComponentSchema {
 export interface SectionsAudience extends Struct.ComponentSchema {
   collectionName: 'components_sections_audience';
   info: {
+    description: 'Who it is for: statement, intro, cards and the background video';
     displayName: "Who it's for";
     icon: 'user';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'who-its-for'>;
     cards: Schema.Attribute.Component<'shared.audience-card', true>;
     intro: Schema.Attribute.Text & Schema.Attribute.Required;
     label: Schema.Attribute.String & Schema.Attribute.Required;
@@ -115,11 +123,14 @@ export interface SectionsAudience extends Struct.ComponentSchema {
 export interface SectionsColors extends Struct.ComponentSchema {
   collectionName: 'components_sections_colors';
   info: {
+    description: 'Colour picker slider at the end of the page';
     displayName: 'Colours';
     icon: 'paint';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'colors'>;
     slides: Schema.Attribute.Component<'shared.color-slide', true>;
   };
 }
@@ -127,11 +138,14 @@ export interface SectionsColors extends Struct.ComponentSchema {
 export interface SectionsDetails extends Struct.ComponentSchema {
   collectionName: 'components_sections_details';
   info: {
+    description: 'Close-up detail cards and the pen video';
     displayName: 'Pen details';
     icon: 'search';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'details'>;
     cards: Schema.Attribute.Component<'shared.detail-card', true>;
     video: Schema.Attribute.Media<'videos'>;
     videoLabel: Schema.Attribute.String;
@@ -142,11 +156,14 @@ export interface SectionsDetails extends Struct.ComponentSchema {
 export interface SectionsHero extends Struct.ComponentSchema {
   collectionName: 'components_sections_hero';
   info: {
+    description: 'First screen: two-line title and the scroll-driven pen';
     displayName: 'Hero';
     icon: 'star';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'top'>;
     image: Schema.Attribute.Component<'shared.responsive-image', false>;
     penAnimation: Schema.Attribute.Media<'files'>;
     titleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
@@ -157,11 +174,14 @@ export interface SectionsHero extends Struct.ComponentSchema {
 export interface SectionsInsideBox extends Struct.ComponentSchema {
   collectionName: 'components_sections_inside_box';
   info: {
+    description: 'What comes in the box: kit plus the item list';
     displayName: 'Inside the box';
     icon: 'cube';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'inside-the-box'>;
     items: Schema.Attribute.Component<'shared.box-item', true>;
     kit: Schema.Attribute.Component<'shared.box-item', false>;
     statement: Schema.Attribute.Text & Schema.Attribute.Required;
@@ -173,11 +193,14 @@ export interface SectionsInsideBox extends Struct.ComponentSchema {
 export interface SectionsPaperScenes extends Struct.ComponentSchema {
   collectionName: 'components_sections_paper_scenes';
   info: {
+    description: 'Smart paper slider with scene pictures';
     displayName: 'Smart paper scenes';
     icon: 'layer';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'about'>;
     slides: Schema.Attribute.Component<'shared.scene-slide', true>;
     titleLineOne: Schema.Attribute.String & Schema.Attribute.Required;
     titleLineTwo: Schema.Attribute.String & Schema.Attribute.Required;
@@ -187,11 +210,14 @@ export interface SectionsPaperScenes extends Struct.ComponentSchema {
 export interface SectionsSpecifications extends Struct.ComponentSchema {
   collectionName: 'components_sections_specifications';
   info: {
+    description: 'Three glass cards with the pen behind them';
     displayName: 'Specifications';
     icon: 'bulletList';
   };
   attributes: {
-    anchorId: Schema.Attribute.String;
+    anchorId: Schema.Attribute.String &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'specifications'>;
     bannerImage: Schema.Attribute.Component<'shared.responsive-image', false>;
     groups: Schema.Attribute.Component<'shared.spec-group', true>;
     image: Schema.Attribute.Component<'shared.responsive-image', false>;
@@ -203,6 +229,7 @@ export interface SectionsSpecifications extends Struct.ComponentSchema {
 export interface SharedAudienceCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_audience_card';
   info: {
+    description: 'One card in Who it is for';
     displayName: 'Audience card';
     icon: 'user';
   };
@@ -215,6 +242,7 @@ export interface SharedAudienceCard extends Struct.ComponentSchema {
 export interface SharedBoxItem extends Struct.ComponentSchema {
   collectionName: 'components_shared_box_item';
   info: {
+    description: 'One thing in the box, with an optional hover picture';
     displayName: 'Box item';
     icon: 'cube';
   };
@@ -229,6 +257,7 @@ export interface SharedBoxItem extends Struct.ComponentSchema {
 export interface SharedColorSlide extends Struct.ComponentSchema {
   collectionName: 'components_shared_color_slide';
   info: {
+    description: 'One colour in the colour slider';
     displayName: 'Colour slide';
     icon: 'paint';
   };
@@ -243,6 +272,7 @@ export interface SharedColorSlide extends Struct.ComponentSchema {
 export interface SharedDetailCard extends Struct.ComponentSchema {
   collectionName: 'components_shared_detail_card';
   info: {
+    description: 'One close-up picture with a label';
     displayName: 'Detail card';
     icon: 'search';
   };
@@ -256,6 +286,7 @@ export interface SharedDetailCard extends Struct.ComponentSchema {
 export interface SharedLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_link';
   info: {
+    description: 'A link to another site';
     displayName: 'Link';
     icon: 'link';
   };
@@ -269,18 +300,32 @@ export interface SharedLink extends Struct.ComponentSchema {
 export interface SharedNavLink extends Struct.ComponentSchema {
   collectionName: 'components_shared_nav_link';
   info: {
+    description: 'A menu link that scrolls to a section of the page';
     displayName: 'Nav link';
     icon: 'arrowRight';
   };
   attributes: {
-    anchor: Schema.Attribute.String & Schema.Attribute.Required;
     label: Schema.Attribute.String & Schema.Attribute.Required;
+    section: Schema.Attribute.Enumeration<
+      [
+        'specifications',
+        'audience',
+        'paperScenes',
+        'insideBox',
+        'details',
+        'colors',
+        'hero',
+      ]
+    > &
+      Schema.Attribute.Required &
+      Schema.Attribute.DefaultTo<'specifications'>;
   };
 }
 
 export interface SharedResponsiveImage extends Struct.ComponentSchema {
   collectionName: 'components_shared_responsive_image';
   info: {
+    description: 'One picture per screen size. Only Desktop is required, smaller sizes fall back to the next bigger one';
     displayName: 'Responsive image';
     icon: 'picture';
   };
@@ -298,6 +343,7 @@ export interface SharedResponsiveImage extends Struct.ComponentSchema {
 export interface SharedSceneSlide extends Struct.ComponentSchema {
   collectionName: 'components_shared_scene_slide';
   info: {
+    description: 'One slide in the smart paper slider';
     displayName: 'Scene slide';
     icon: 'picture';
   };
@@ -313,6 +359,7 @@ export interface SharedSceneSlide extends Struct.ComponentSchema {
 export interface SharedSeo extends Struct.ComponentSchema {
   collectionName: 'components_shared_seo';
   info: {
+    description: 'Search engine and social sharing details';
     displayName: 'SEO';
     icon: 'search';
   };
@@ -337,6 +384,7 @@ export interface SharedSeo extends Struct.ComponentSchema {
 export interface SharedSpecGroup extends Struct.ComponentSchema {
   collectionName: 'components_shared_spec_group';
   info: {
+    description: 'One specifications card';
     displayName: 'Specification group';
     icon: 'layer';
   };
@@ -349,6 +397,7 @@ export interface SharedSpecGroup extends Struct.ComponentSchema {
 export interface SharedSpecLine extends Struct.ComponentSchema {
   collectionName: 'components_shared_spec_line';
   info: {
+    description: 'One line inside a specifications card';
     displayName: 'Specification line';
     icon: 'bulletList';
   };
@@ -361,6 +410,7 @@ export interface SharedSpecLine extends Struct.ComponentSchema {
 export interface SharedTeamMember extends Struct.ComponentSchema {
   collectionName: 'components_shared_team_member';
   info: {
+    description: 'A name in the team popup';
     displayName: 'Team member';
     icon: 'user';
   };

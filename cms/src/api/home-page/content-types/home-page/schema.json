@@ -5,7 +5,7 @@
     "singularName": "home-page",
     "pluralName": "home-pages",
     "displayName": "Home page",
-    "description": "Everything shown on the landing page"
+    "description": "The landing page: its SEO and every section, in page order"
   },
   "options": {
     "draftAndPublish": true
@@ -17,39 +17,46 @@
       "component": "shared.seo",
       "required": true
     },
-    "header": {
+    "hero": {
       "type": "component",
       "repeatable": false,
-      "component": "layout.header",
+      "component": "sections.hero",
       "required": true
     },
-    "preloader": {
+    "specifications": {
       "type": "component",
       "repeatable": false,
-      "component": "layout.preloader"
-    },
-    "sections": {
-      "type": "dynamiczone",
-      "components": [
-        "sections.hero",
-        "sections.specifications",
-        "sections.audience",
-        "sections.paper-scenes",
-        "sections.inside-box",
-        "sections.details",
-        "sections.colors"
-      ]
-    },
-    "signupPopup": {
-      "type": "component",
-      "repeatable": false,
-      "component": "layout.signup-popup",
+      "component": "sections.specifications",
       "required": true
     },
-    "footer": {
+    "audience": {
       "type": "component",
       "repeatable": false,
-      "component": "layout.footer",
+      "component": "sections.audience",
+      "required": true
+    },
+    "paperScenes": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.paper-scenes",
+      "required": true
+    },
+    "insideBox": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.inside-box",
+      "required": true
+    },
+    "details": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.details",
+      "required": true
+    },
+    "colors": {
+      "type": "component",
+      "repeatable": false,
+      "component": "sections.colors",
       "required": true
     }
   }

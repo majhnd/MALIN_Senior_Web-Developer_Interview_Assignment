@@ -2,13 +2,16 @@
   "collectionName": "components_sections_hero",
   "info": {
     "displayName": "Hero",
-    "icon": "star"
+    "icon": "star",
+    "description": "First screen: two-line title and the scroll-driven pen"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "top"
     },
     "titleLineOne": {
       "type": "string",

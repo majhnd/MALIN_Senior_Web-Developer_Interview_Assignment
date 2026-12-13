@@ -2,13 +2,16 @@
   "collectionName": "components_sections_colors",
   "info": {
     "displayName": "Colours",
-    "icon": "paint"
+    "icon": "paint",
+    "description": "Colour picker slider at the end of the page"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "colors"
     },
     "slides": {
       "type": "component",

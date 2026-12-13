@@ -2,13 +2,16 @@
   "collectionName": "components_sections_audience",
   "info": {
     "displayName": "Who it's for",
-    "icon": "user"
+    "icon": "user",
+    "description": "Who it is for: statement, intro, cards and the background video"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "who-its-for"
     },
     "statement": {
       "type": "text",

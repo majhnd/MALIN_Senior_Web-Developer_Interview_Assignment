@@ -2,7 +2,8 @@
   "collectionName": "components_layout_order_button",
   "info": {
     "displayName": "Order button",
-    "icon": "shoppingCart"
+    "icon": "shoppingCart",
+    "description": "The Order button and the price shown next to it"
   },
   "options": {},
   "attributes": {
@@ -19,8 +20,13 @@
       "required": true
     },
     "currency": {
-      "type": "string",
+      "type": "enumeration",
       "required": true,
+      "enum": [
+        "USD",
+        "EUR",
+        "GBP"
+      ],
       "default": "USD"
     },
     "currencySymbol": {

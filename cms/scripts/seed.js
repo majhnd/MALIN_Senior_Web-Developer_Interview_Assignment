@@ -1,7 +1,7 @@
 #!/usr/bin/env node
-// Seeds the home page + media library.
-//   npm run seed            only if the home page doesn't exist
-//   npm run seed -- --force overwrite it from seed-data.json
+// Seeds the global settings, the home page and the media library.
+//   npm run seed            creates whichever of the two doesn't exist yet
+//   npm run seed -- --force overwrites both from seed-data.json
 // Files already in the media library (same name) are reused.
 'use strict';
 
@@ -10,7 +10,7 @@ const path = require('path');
 const crypto = require('crypto');
 const { compileStrapi, createStrapi } = require('@strapi/strapi');
 
-const HOME_UID = 'api::home-page.home-page';
+const DOCS = { global: 'api::global.global', homePage: 'api::home-page.home-page' };
 const ASSET_ORIGIN = process.env.SEED_ASSET_ORIGIN || 'https://nota.uprock.pro';
 const CACHE_DIR = path.join(__dirname, '..', '.seed-cache');
 const LOCAL_DIR = path.join(__dirname, 'seed-assets');
@@ -92,21 +92,22 @@ async function main() {
   strapi.log.level = 'info';
 
   try {
-    const existing = await strapi.documents(HOME_UID).findFirst({ status: 'draft' });
-    if (existing && !force) {
-      strapi.log.info('[seed] home page already exists: nothing to do (use --force to overwrite)');
-      return;
-    }
-
     const raw = JSON.parse(fs.readFileSync(path.join(__dirname, 'seed-data.json'), 'utf8'));
-    const data = await resolveMedia(raw, createUploader(strapi));
-    delete data.$comment;
+    const upload = createUploader(strapi);
 
-    const doc = existing
-      ? await strapi.documents(HOME_UID).update({ documentId: existing.documentId, data })
-      : await strapi.documents(HOME_UID).create({ data });
-    await strapi.documents(HOME_UID).publish({ documentId: doc.documentId });
-    strapi.log.info(`[seed] home page ${existing ? 'overwritten' : 'created'} and published`);
+    for (const [key, uid] of Object.entries(DOCS)) {
+      const existing = await strapi.documents(uid).findFirst({ status: 'draft' });
+      if (existing && !force) {
+        strapi.log.info(`[seed] ${key} already exists, skipped (use --force to overwrite)`);
+        continue;
+      }
+      const data = await resolveMedia(raw[key], upload);
+      const doc = existing
+        ? await strapi.documents(uid).update({ documentId: existing.documentId, data })
+        : await strapi.documents(uid).create({ data });
+      await strapi.documents(uid).publish({ documentId: doc.documentId });
+      strapi.log.info(`[seed] ${key} ${existing ? 'overwritten' : 'created'} and published`);
+    }
   } finally {
     await strapi.destroy();
   }

@@ -2,7 +2,8 @@
   "collectionName": "components_layout_preloader",
   "info": {
     "displayName": "Preloader",
-    "icon": "clock"
+    "icon": "clock",
+    "description": "Black intro screen shown while the page loads"
   },
   "options": {},
   "attributes": {

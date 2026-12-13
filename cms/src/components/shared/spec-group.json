@@ -2,7 +2,8 @@
   "collectionName": "components_shared_spec_group",
   "info": {
     "displayName": "Specification group",
-    "icon": "layer"
+    "icon": "layer",
+    "description": "One specifications card"
   },
   "options": {},
   "attributes": {

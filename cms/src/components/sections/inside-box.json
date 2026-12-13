@@ -2,13 +2,16 @@
   "collectionName": "components_sections_inside_box",
   "info": {
     "displayName": "Inside the box",
-    "icon": "cube"
+    "icon": "cube",
+    "description": "What comes in the box: kit plus the item list"
   },
   "options": {},
   "attributes": {
     "anchorId": {
       "type": "string",
-      "regex": "^[a-z0-9-]*$"
+      "regex": "^[a-z0-9-]+$",
+      "required": true,
+      "default": "inside-the-box"
     },
     "titleLineOne": {
       "type": "string",

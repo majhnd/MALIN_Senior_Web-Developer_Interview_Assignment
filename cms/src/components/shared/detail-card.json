@@ -2,7 +2,8 @@
   "collectionName": "components_shared_detail_card",
   "info": {
     "displayName": "Detail card",
-    "icon": "search"
+    "icon": "search",
+    "description": "One close-up picture with a label"
   },
   "options": {},
   "attributes": {

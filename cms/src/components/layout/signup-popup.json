@@ -2,7 +2,8 @@
   "collectionName": "components_layout_signup_popup",
   "info": {
     "displayName": "Sign-up popup",
-    "icon": "envelop"
+    "icon": "envelop",
+    "description": "The Stay ahead email popup and its messages"
   },
   "options": {},
   "attributes": {

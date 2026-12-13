@@ -2,7 +2,8 @@
   "collectionName": "components_shared_box_item",
   "info": {
     "displayName": "Box item",
-    "icon": "cube"
+    "icon": "cube",
+    "description": "One thing in the box, with an optional hover picture"
   },
   "options": {},
   "attributes": {
