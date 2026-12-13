@@ -14,19 +14,38 @@ cms/        Strapi 5
 
 ## How I built it
 
-**Content model.** I made one `home-page` single type. The bits that only appear once (`seo`, `header`,
-`preloader`, `signupPopup`, `footer`) are components, and the page sections are a dynamic zone: hero, specs,
-who it's for, paper scenes, inside the box, details and colours. Anything that's a list (spec rows, cards,
-slides, nav links, team names) is a repeatable component, so an editor can add/remove/reorder them without
-touching rich text.
+**Content model.** Two single types:
+
+```
+Global        header, footer, signupPopup, preloader, defaultSeo     (same on every page)
+Home page     seo, hero, specifications, audience, paperScenes,      (one field per section,
+              insideBox, details, colors                              in page order)
+```
+
+I first had the sections as a dynamic zone, but on desktop the page is one long scroll scene where the order is
+fixed, so letting editors reorder or duplicate sections would only have changed mobile. A field per section is
+more honest about how the page works and every section gets a clear name in the admin. Anything that's a list
+(spec rows, cards, slides, nav links, team names) is a repeatable component, so an editor can add/remove/reorder
+them without touching rich text. Menu links don't store an anchor string, they're a dropdown of sections
+("Scrolls to: Who it's for") and the frontend looks up that section's link id, so a link can't point at
+nothing.
+
+**Editing screens.** Strapi keeps labels, help text and list titles in its database, not in the schema files,
+so `cms/src/bootstrap/admin-layout.ts` sets them on every boot: field labels, a help line under the fields that
+need one, repeatable items listed by their title instead of "#1, #2", and the Subscriber list sorted newest
+first. The admin also has the NŌTA logo (`cms/src/admin/app.tsx`).
+
+**Preview.** "Open preview" in the content manager opens the frontend's `/api/preview`, which checks
+`PREVIEW_SECRET` and turns on Next's draft mode, so the page shows the unpublished draft (with a red bar to exit).
 
 The original site uses a different image crop on almost every breakpoint, so I made a
 `shared.responsive-image` component with a slot per screen size. Only desktop is required, the rest fall back
 to the next size up.
 
 **Publishing without a deploy.** The page is statically generated. In `cms/src/index.ts` I added a lifecycle
-hook that calls the frontend's `/api/revalidate` (with a shared `REVALIDATE_SECRET`) whenever the home page or
-a media file changes, and that clears the cached page. I did it in code instead of a Strapi webhook so there's
+hook that calls the frontend's `/api/revalidate` (with a shared `REVALIDATE_SECRET`) whenever Global or the
+home page is published/unpublished or a media file changes, and that clears the cached page. Saving a draft
+doesn't call it, the live page hasn't changed then. I did it in code instead of a Strapi webhook so there's
 nothing to configure in the admin after deploying. There's also a 5 minute revalidate in case the call fails.
 
 **Media.** I kept Strapi's local upload provider and put `/app/public/uploads` on a Railway volume, so uploads
@@ -52,13 +71,16 @@ cd cms
 cp .env.example .env        # fill in the secrets
 npm install
 npm run develop             # make an admin user at http://localhost:1337/admin
-npm run seed                # loads all the content + media (does nothing if the home page exists)
+npm run seed                # loads all the content + media (skips what already exists, --force overwrites)
 
 cd frontend
-cp .env.example .env.local  # REVALIDATE_SECRET and SUBSCRIBE_SECRET have to match the cms
+cp .env.example .env.local  # REVALIDATE_SECRET, SUBSCRIBE_SECRET and PREVIEW_SECRET have to match the cms
 npm install
 npm run dev
 ```
+
+Checks (both apps): `npm run lint` (frontend), `npm run typecheck`, `npm test`. GitHub Actions runs the same
+plus a production build on every push (`.github/workflows/ci.yml`).
 
 ## Deploying to Railway
 
@@ -83,6 +105,7 @@ It's one Railway project with three services: Postgres, cms and frontend. Both a
      | `FRONTEND_URL` | `https://<frontend domain>` |
      | `REVALIDATE_SECRET` | random, same on the frontend |
      | `SUBSCRIBE_SECRET` | random, same on the frontend |
+     | `PREVIEW_SECRET` | random, same on the frontend |
 
    On the first boot it runs the seed and then starts Strapi. Then go to `/admin` and create the admin user.
 4. Set up the **frontend** service:
@@ -96,6 +119,7 @@ It's one Railway project with three services: Postgres, cms and frontend. Both a
      | `NEXT_PUBLIC_SITE_URL` | `https://<frontend domain>` |
      | `REVALIDATE_SECRET` | same as the cms |
      | `SUBSCRIBE_SECRET` | same as the cms |
+     | `PREVIEW_SECRET` | same as the cms |
 
 5. Once the frontend has its domain, set `FRONTEND_URL` on the cms.
 
@@ -104,11 +128,12 @@ show up under Subscriber. Redeploy the cms and the images should still load.
 
 ## Editing the content
 
-Everything is under Content Manager -> Home page. Change what you need and hit Publish, the site picks it up
-within a few seconds.
+Content Manager -> Single types has **Global** (header, footer, popup, preloader, fallback SEO) and **Home page**
+(SEO and the seven sections). Change what you need, check it with Open preview, then hit Publish. The site picks
+it up within a few seconds.
 
-- Header: logo, nav links (label + which section it scrolls to), order button (label, product, price, currency)
-- Sections: they're in page order and each one has an anchor id that the nav uses. Lists can be dragged to reorder.
+- Header: logo, nav links (label + a dropdown of which section it scrolls to), order button (label, product, price, currency)
+- Sections: numbered in page order, each has a link id used in the address bar. Lists can be dragged to reorder.
 - Images: one crop per screen size, only desktop is required. Alt text is set on the image in the media library.
 - Signup popup: all the text, including the error and success messages
 - SEO: title, description, keywords, share image, canonical url and whether it can be indexed
