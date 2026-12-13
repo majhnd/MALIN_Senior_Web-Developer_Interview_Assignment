@@ -116,39 +116,38 @@ function buildScroll(anim: Animation, cfg: MediaParams, layers: string[], reduce
   if (!targets.length || !trigger) return;
 
   const at = (pos = 'top', offset = '0%') => (offset && offset !== '0%' ? `${pos}+=${offset}` : pos);
-  const tl = gsap.timeline({
-    defaults: { overwrite: false },
-    scrollTrigger: {
-      trigger,
-      start: `${at(cfg.startPosition, cfg.startOffset)} ${cfg.scrollerStartOffset ?? '0%'}`,
-      end: `${at(cfg.endPosition, cfg.endOffset)} ${cfg.scrollerEndOffset ?? '0%'}`,
-      scrub: cfg.smoothing && !reduced ? cfg.smoothing : true,
-      invalidateOnRefresh: true,
-    },
-  });
 
-  // only the first tween on a prop renders its start state, otherwise it overrides the others
+  // same as the taptop runtime: all effects go into one tween as % keyframes. only the first effect of
+  // each kind sets a start value, later ones just add an end point, so the element keeps moving from
+  // wherever the previous one left it instead of jumping. the per effect ease isn't used here, gsap
+  // eases each keyframe segment with power1.inOut
+  const frames: Record<string, gsap.TweenVars> = {};
   const seen = new Set<string>();
-  const effects = (cfg.effects ?? [])
-    .map((e) => mergeEffect(e, layers))
-    .filter((e): e is Effect => !!e && e.keyframes.length >= 2)
-    .sort((a, b) => (a.options.startKeyframe ?? 0) - (b.options.startKeyframe ?? 0));
-
-  for (const e of effects) {
-    const start = e.options.startKeyframe ?? 0;
-    const end = e.options.endKeyframe ?? 100;
-    const from = vars(e, e.keyframes[0]);
-    const to = vars(e, e.keyframes[e.keyframes.length - 1]);
-    const props = Object.keys(to).join(',');
-    tl.fromTo(
-      targets,
-      from,
-      { ...to, ease: ease(e.options.ease), duration: Math.max(end - start, 0.0001), immediateRender: !seen.has(props) },
-      start,
-    );
-    seen.add(props);
+  for (const raw of cfg.effects ?? []) {
+    const e = mergeEffect(raw, layers);
+    if (!e || e.keyframes.length < 2) continue;
+    const a = `${e.options.startKeyframe ?? 0}%`;
+    const b = `${e.options.endKeyframe ?? 100}%`;
+    if (!seen.has(e.name)) {
+      frames[a] = { ...frames[a], ...vars(e, e.keyframes[0]) };
+      seen.add(e.name);
+    }
+    frames[b] = { ...frames[b], ...vars(e, e.keyframes[1]) };
   }
-  tl.set({}, {}, 100); // keyframes are percentages: the timeline always spans 0–100
+  if (!Object.keys(frames).length) return;
+
+  gsap
+    .timeline({
+      scrollTrigger: {
+        trigger,
+        start: `${at(cfg.startPosition, cfg.startOffset)} ${cfg.scrollerStartOffset ?? '0%'}`,
+        end: `${at(cfg.endPosition, cfg.endOffset)} ${cfg.scrollerEndOffset ?? '0%'}`,
+        // scrub: 0 behaves like true in gsap, so smoothing 0 = no lag
+        scrub: reduced ? true : (cfg.smoothing ?? true),
+        invalidateOnRefresh: true,
+      },
+    })
+    .to(targets, { keyframes: frames });
 }
 
 function buildAppear(anim: Animation, cfg: MediaParams, layers: string[]) {
