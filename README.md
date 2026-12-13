@@ -64,7 +64,8 @@ animations.
 
 ## Running it locally
 
-You need Node 20-24.
+You need Node 24 (npm 11). The cms lockfile uses `overrides` that npm 10 reads differently, so `npm ci` on
+Node 22 fails. The Docker images and CI use Node 24 too.
 
 ```bash
 cd cms
