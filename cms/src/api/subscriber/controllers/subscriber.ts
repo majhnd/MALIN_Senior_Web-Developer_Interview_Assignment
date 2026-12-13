@@ -1,8 +1,8 @@
 import { timingSafeEqual } from 'node:crypto';
 import { factories } from '@strapi/strapi';
+import { normaliseEmail } from '../utils/email';
 
 const UID = 'api::subscriber.subscriber';
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 function authorised(header: unknown): boolean {
   const expected = process.env.SUBSCRIBE_SECRET;
@@ -19,8 +19,8 @@ export default factories.createCoreController(UID, ({ strapi }) => ({
     if (!authorised(ctx.request.headers.authorization)) return ctx.unauthorized();
 
     const body = (ctx.request.body ?? {}) as { email?: unknown; source?: unknown; userAgent?: unknown };
-    const email = typeof body.email === 'string' ? body.email.trim().toLowerCase() : '';
-    if (!email || email.length > 254 || !EMAIL.test(email)) return ctx.badRequest('invalid email');
+    const email = normaliseEmail(body.email);
+    if (!email) return ctx.badRequest('invalid email');
 
     const existing = await strapi.documents(UID).findFirst({ filters: { email: { $eqi: email } } });
     if (existing) {
