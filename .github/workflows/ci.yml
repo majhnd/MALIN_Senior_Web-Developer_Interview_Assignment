@@ -1,0 +1,43 @@
+# runs on every push and pull request: lint, types, tests and a production build of both apps
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    strategy:
+      # one app failing shouldn't hide the other one's result
+      fail-fast: false
+      matrix:
+        app: [frontend, cms]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    env:
+      NEXT_TELEMETRY_DISABLED: 1
+      STRAPI_TELEMETRY_DISABLED: true
+      # strapi reads these while building the admin. throwaway values, nothing runs with them
+      APP_KEYS: ci-key-1,ci-key-2
+      API_TOKEN_SALT: ci
+      ADMIN_JWT_SECRET: ci
+      TRANSFER_TOKEN_SALT: ci
+      JWT_SECRET: ci
+      ENCRYPTION_KEY: ci
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: ${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - if: matrix.app == 'frontend'
+        run: npm run lint
+      - run: npm run typecheck
+      - run: npm test
+      # no strapi in ci, the frontend build falls back to the empty page (see lib/strapi.ts)
+      - run: npm run build
