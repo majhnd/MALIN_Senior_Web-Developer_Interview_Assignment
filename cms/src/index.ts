@@ -1,25 +1,20 @@
 import type { Core } from '@strapi/strapi';
+import { applyAdminLayout } from './bootstrap/admin-layout';
 
-const HOME_UID = 'api::home-page.home-page';
+// the two documents the site is built from
+const SITE_UIDS = ['api::global.global', 'api::home-page.home-page'];
 
-const REVALIDATE_EVENTS = [
-  'entry.publish',
-  'entry.unpublish',
-  'entry.update',
-  'entry.delete',
-  'media.update',
-  'media.delete',
-];
+// no entry.update: with draft & publish that's a draft save, the live site doesn't change
+const REVALIDATE_EVENTS = ['entry.publish', 'entry.unpublish', 'entry.delete', 'media.update', 'media.delete'];
 
-// public role can read the home page, nothing else
+// public role can read the site documents, nothing else
 async function grantPublicRead(strapi: Core.Strapi) {
   const role = await strapi.db
     .query('plugin::users-permissions.role')
     .findOne({ where: { type: 'public' } });
   if (!role) return;
 
-  const actions = [`${HOME_UID}.find`];
-  for (const action of actions) {
+  for (const action of SITE_UIDS.map((uid) => `${uid}.find`)) {
     const exists = await strapi.db
       .query('plugin::users-permissions.permission')
       .findOne({ where: { action, role: role.id } });
@@ -44,8 +39,9 @@ function registerRevalidationHook(strapi: Core.Strapi) {
 
   let timer: NodeJS.Timeout | undefined;
   const trigger = (event: string, info: { model?: string; uid?: string } = {}) => {
-    // media events don't have a model
-    if (event.startsWith('entry.') && info.uid !== HOME_UID && info.model !== 'home-page') return;
+    // media events don't have a uid, entry events only matter for the site documents
+    if (event.startsWith('entry.') && !SITE_UIDS.includes(info.uid ?? '')) return;
+    // publishing both documents at once only needs one ping
     clearTimeout(timer);
     timer = setTimeout(async () => {
       try {
@@ -73,6 +69,7 @@ export default {
 
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
     await grantPublicRead(strapi);
+    await applyAdminLayout(strapi);
     registerRevalidationHook(strapi);
   },
 };
