@@ -49,7 +49,7 @@ function BlindsItem({ item, n, hover }: { item: Item; n: number; hover?: boolean
 export function InsideDesktop({ data }: { data: InsideBoxSection }) {
   return (
     <section className="section inside" data-el="inside">
-      <div className="div" data-el="inside__div" data-anchor={data.anchorId || undefined} />
+      <div className="div" data-el="inside__div" data-anchor={data.anchorId} />
       <div className="container container--primary bc--main-white" data-el="container--primary-4">
         <div className="div inside__content" data-el="inside__content">
           {data.kit && (
@@ -73,7 +73,7 @@ export function InsideDesktop({ data }: { data: InsideBoxSection }) {
 
 export function InsideStatic({ data }: { data: InsideBoxSection }) {
   return (
-    <section className="section inside--static" data-el="inside--static" data-anchor={data.anchorId || undefined} data-header-theme="dark">
+    <section className="section inside--static" data-el="inside--static" data-anchor={data.anchorId} data-header-theme="dark">
       <div className="container container--primary" data-el="container--primary-8">
         <div className="div inside__content--static" data-el="inside__content--static">
           <div className="div tc--main-black inside__title-wrapper--static bc--main-white" data-el="inside__title-wrapper--static">

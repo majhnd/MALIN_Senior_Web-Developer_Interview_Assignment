@@ -57,7 +57,7 @@ export function PaperDesktop({ data }: { data: PaperScenesSection }) {
 
 export function PaperStatic({ data }: { data: PaperScenesSection }) {
   return (
-    <section className="section paper--static" data-el="paper--static" data-anchor={data.anchorId || undefined}>
+    <section className="section paper--static" data-el="paper--static" data-anchor={data.anchorId}>
       <div className="div paper__cover--static" data-el="paper__cover--static" data-header-theme="dark">
         <h2 className="div paper__heading--static" data-el="paper__heading--static">
           <span className="text headline--2 tc--gray" data-el="paper__heading--static__h2">{data.titleLineOne}</span>

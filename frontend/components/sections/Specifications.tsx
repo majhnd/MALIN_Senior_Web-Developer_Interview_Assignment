@@ -72,7 +72,7 @@ export function SpecsDesktop({ data }: { data: SpecificationsSection }) {
   const adaptive = () => ++adaptiveCount;
   return (
     <section className="section specs" data-el="specs">
-      <div className="div" data-el="specs__div" data-anchor={data.anchorId || undefined} />
+      <div className="div" data-el="specs__div" data-anchor={data.anchorId} />
       <div className="div specs__camera" data-el="specs__camera">
         <div className="div specs__content bc--main-white" data-el="specs__content">
           <h2 className="div specs__content-text-wrapper" data-el="specs__content-text-wrapper">
@@ -100,7 +100,7 @@ export function SpecsDesktop({ data }: { data: SpecificationsSection }) {
 export function SpecsStatic({ data }: { data: SpecificationsSection }) {
   let n = 0;
   return (
-    <section className="section specs--static" data-el="specs--static" data-anchor={data.anchorId || undefined} data-header-theme="dark">
+    <section className="section specs--static" data-el="specs--static" data-anchor={data.anchorId} data-header-theme="dark">
       <div className="container container--primary" data-el="container--primary-7">
         <div className="div specs__content--static" data-el="specs__content--static">
           <h2 className="div specs-content__text-wrapper--static" data-el="specs-content__text-wrapper--static">

@@ -1,4 +1,4 @@
-// mirrors cms/src/components
+// mirrors cms/src/components and cms/src/api/*/content-types
 
 export interface Media {
   id: number;
@@ -20,6 +20,10 @@ export interface ResponsiveImage {
   alt: string | null;
 }
 
+// what strapi stores: which section the link scrolls to
+export type SectionKey = 'hero' | 'specifications' | 'audience' | 'paperScenes' | 'insideBox' | 'details' | 'colors';
+export interface StoredNavLink { label: string; section: SectionKey }
+// what the components get: getSite() swaps the section for its anchor id
 export interface NavLink { label: string; anchor: string }
 export interface Link { label: string; href: string; openInNewTab: boolean }
 
@@ -78,10 +82,9 @@ export interface SignupPopup {
 
 export interface Preloader { enabled: boolean; durationMs: number }
 
-interface SectionBase { id: number; anchorId: string | null }
+interface SectionBase { anchorId: string }
 
 export interface HeroSection extends SectionBase {
-  __component: 'sections.hero';
   titleLineOne: string;
   titleLineTwo: string;
   penAnimation: Media | null;
@@ -89,7 +92,6 @@ export interface HeroSection extends SectionBase {
 }
 
 export interface SpecificationsSection extends SectionBase {
-  __component: 'sections.specifications';
   titleLineOne: string;
   titleLineTwo: string;
   groups: { title: string; lines: { text: string; textMobile: string | null }[] }[];
@@ -98,7 +100,6 @@ export interface SpecificationsSection extends SectionBase {
 }
 
 export interface AudienceSection extends SectionBase {
-  __component: 'sections.audience';
   statement: string;
   label: string;
   intro: string;
@@ -115,7 +116,6 @@ export interface SceneSlide {
 }
 
 export interface PaperScenesSection extends SectionBase {
-  __component: 'sections.paper-scenes';
   titleLineOne: string;
   titleLineTwo: string;
   slides: SceneSlide[];
@@ -129,7 +129,6 @@ export interface BoxItem {
 }
 
 export interface InsideBoxSection extends SectionBase {
-  __component: 'sections.inside-box';
   titleLineOne: string;
   titleLineTwo: string;
   kit: BoxItem | null;
@@ -140,7 +139,6 @@ export interface InsideBoxSection extends SectionBase {
 export interface DetailCard { label: string | null; labelMobile: string | null; image: ResponsiveImage | null }
 
 export interface DetailsSection extends SectionBase {
-  __component: 'sections.details';
   cards: DetailCard[];
   video: Media | null;
   videoLabel: string | null;
@@ -150,25 +148,30 @@ export interface DetailsSection extends SectionBase {
 export interface ColorSlide { lineOne: string; lineTwo: string; image: ResponsiveImage | null; thumbnail: Media | null }
 
 export interface ColorsSection extends SectionBase {
-  __component: 'sections.colors';
   slides: ColorSlide[];
 }
 
-export type Section =
-  | HeroSection
-  | SpecificationsSection
-  | AudienceSection
-  | PaperScenesSection
-  | InsideBoxSection
-  | DetailsSection
-  | ColorsSection;
-
 export interface HomePage {
   seo: Seo;
-  header: Header;
-  preloader: Preloader | null;
-  sections: Section[];
-  signupPopup: SignupPopup;
-  footer: Footer;
+  hero: HeroSection | null;
+  specifications: SpecificationsSection | null;
+  audience: AudienceSection | null;
+  paperScenes: PaperScenesSection | null;
+  insideBox: InsideBoxSection | null;
+  details: DetailsSection | null;
+  colors: ColorsSection | null;
   updatedAt: string;
+}
+
+export interface Global<Link = NavLink> {
+  header: Omit<Header, 'navLinks'> & { navLinks: Link[] };
+  footer: Omit<Footer, 'navLinks'> & { navLinks: Link[] };
+  signupPopup: SignupPopup;
+  preloader: Preloader | null;
+  defaultSeo: Seo;
+}
+
+export interface Site {
+  global: Global;
+  home: HomePage;
 }

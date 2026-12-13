@@ -79,7 +79,7 @@ export function DetailsStatic({ data }: { data: DetailsSection }) {
   const next = counter();
   const card = (c: DetailCard | undefined, n: number) => c && <Card key={n} card={c} n={n} label={c.labelMobile} nextLabel={next} variant="static" />;
   return (
-    <section className="section details--static bc--main-black" data-el="details--static" data-anchor={data.anchorId || undefined} data-header-theme="light">
+    <section className="section details--static bc--main-black" data-el="details--static" data-anchor={data.anchorId} data-header-theme="light">
       <div className="container container--primary" data-el="container--primary-9">
         <div className="div details__wrapper--static" data-el="details__wrapper--static">
           {data.cards.slice(0, 3).map((c, i) => card(c, i + 1))}

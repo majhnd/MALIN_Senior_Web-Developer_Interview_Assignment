@@ -1,4 +1,4 @@
-import type { Section } from '@/lib/types';
+import type { HomePage } from '@/lib/types';
 import { HeroDesktop, HeroStatic } from './sections/Hero';
 import { SpecsDesktop, SpecsStatic, SpecsTransition } from './sections/Specifications';
 import { AudienceDesktop, AudienceStatic, AudienceTransition } from './sections/Audience';
@@ -7,28 +7,18 @@ import { InsideDesktop, InsideStatic, InsideTransition } from './sections/Inside
 import { DetailsDesktop, DetailsStatic } from './sections/Details';
 import { ColorsDesktop, ColorsStatic } from './sections/Colors';
 
-type Of<T extends Section['__component']> = Extract<Section, { __component: T }>;
-
-function pick<T extends Section['__component']>(sections: Section[], type: T): Of<T> | undefined {
-  return sections.find((s): s is Of<T> => s.__component === type);
-}
-
-// Desktop (>=992) is one big scroll scene so the order is fixed here.
-// Below that the sections stack in whatever order they have in strapi.
-// Unknown components are skipped.
-export function SectionRenderer({ sections, footer }: { sections: Section[]; footer?: React.ReactNode }) {
-  const hero = pick(sections, 'sections.hero');
-  const specs = pick(sections, 'sections.specifications');
-  const audience = pick(sections, 'sections.audience');
-  const paper = pick(sections, 'sections.paper-scenes');
-  const inside = pick(sections, 'sections.inside-box');
-  const details = pick(sections, 'sections.details');
-  const colors = pick(sections, 'sections.colors');
+// Every section is rendered twice and css shows one of them:
+//  - desktop (>=992): one long scroll scene. the transitions and sticky wrappers belong
+//    between sections, so this part is written out by hand
+//  - mobile / tablet: plain sections stacked in page order
+// A section left empty in strapi is skipped in both.
+export function SectionRenderer({ home, footer }: { home: HomePage; footer?: React.ReactNode }) {
+  const { hero, specifications: specs, audience, paperScenes: paper, insideBox: inside, details, colors } = home;
 
   return (
     <>
       {/* desktop. anchor for who it's for */}
-      {audience && <div className="div" data-el="root__div" data-anchor={audience.anchorId || undefined} />}
+      {audience && <div className="div" data-el="root__div" data-anchor={audience.anchorId} />}
       <div className="div black-bg__wrapper bc--main-black" data-el="black-bg__wrapper">
         {hero && <HeroDesktop data={hero} />}
         {specs && <SpecsTransition />}
@@ -37,7 +27,7 @@ export function SectionRenderer({ sections, footer }: { sections: Section[]; foo
           {audience && <AudienceTransition />}
         </div>
         {audience && <AudienceDesktop data={audience} />}
-        <div className="div sticky-wrapper" data-el="sticky-wrapper" data-anchor={paper?.anchorId || undefined}>
+        <div className="div sticky-wrapper" data-el="sticky-wrapper" data-anchor={paper?.anchorId}>
           {paper && <PaperDesktop data={paper} />}
           {inside && <InsideTransition data={inside} />}
         </div>
@@ -46,27 +36,13 @@ export function SectionRenderer({ sections, footer }: { sections: Section[]; foo
       {details && <DetailsDesktop data={details} />}
 
       {/* mobile / tablet */}
-      {sections.map((section) => {
-        const key = `${section.__component}-${section.id}`;
-        switch (section.__component) {
-          case 'sections.hero':
-            return <HeroStatic key={key} data={section} />;
-          case 'sections.specifications':
-            return <SpecsStatic key={key} data={section} />;
-          case 'sections.audience':
-            return <AudienceStatic key={key} data={section} />;
-          case 'sections.paper-scenes':
-            return <PaperStatic key={key} data={section} />;
-          case 'sections.inside-box':
-            return <InsideStatic key={key} data={section} />;
-          case 'sections.details':
-            return <DetailsStatic key={key} data={section} />;
-          case 'sections.colors':
-            return <ColorsStatic key={key} data={section} />;
-          default:
-            return null;
-        }
-      })}
+      {hero && <HeroStatic data={hero} />}
+      {specs && <SpecsStatic data={specs} />}
+      {audience && <AudienceStatic data={audience} />}
+      {paper && <PaperStatic data={paper} />}
+      {inside && <InsideStatic data={inside} />}
+      {details && <DetailsStatic data={details} />}
+      {colors && <ColorsStatic data={colors} />}
 
       {/* colours + footer share a wrapper */}
       <div className="div scroll-wrapper" data-el="scroll-wrapper">

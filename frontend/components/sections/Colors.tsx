@@ -77,7 +77,7 @@ function StaticSlide({ slide, i }: { slide: ColorSlide; i: number }) {
 
 export function ColorsStatic({ data }: { data: ColorsSection }) {
   return (
-    <section className="section section-colors--static" data-el="section-colors--static" data-anchor={data.anchorId || undefined} data-header-theme="light">
+    <section className="section section-colors--static" data-el="section-colors--static" data-anchor={data.anchorId} data-header-theme="light">
       <Slider
         label="Colours"
         effect="fade"

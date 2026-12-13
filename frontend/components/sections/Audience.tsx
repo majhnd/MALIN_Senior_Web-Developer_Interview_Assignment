@@ -79,7 +79,7 @@ export function AudienceDesktop({ data }: { data: AudienceSection }) {
 
 export function AudienceStatic({ data }: { data: AudienceSection }) {
   return (
-    <section className="section bc--main-black who--static" data-el="who--static" data-anchor={data.anchorId || undefined} data-header-theme="light">
+    <section className="section bc--main-black who--static" data-el="who--static" data-anchor={data.anchorId} data-header-theme="light">
       <div className="div who__camera--static" data-el="who__camera--static">
         <div className="div who__content--static" data-el="who__content--static">
           <div className="div who__text-wrapper--static" data-el="who__text-wrapper--static">
