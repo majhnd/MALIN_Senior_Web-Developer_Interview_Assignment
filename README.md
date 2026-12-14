@@ -98,6 +98,7 @@ It's one Railway project with three services: Postgres, cms and frontend. Both a
 
      | Variable | Value |
      | --- | --- |
+     | `HOST` | `::` (listens on ipv6 too, so the private network can reach it) |
      | `DATABASE_CLIENT` | `postgres` |
      | `DATABASE_URL` | `${{Postgres.DATABASE_URL}}` |
      | `APP_KEYS` | 4 random values, comma separated |
@@ -115,8 +116,8 @@ It's one Railway project with three services: Postgres, cms and frontend. Both a
 
      | Variable | Value |
      | --- | --- |
-     | `STRAPI_URL` | `https://<cms domain>` (also used during the build) |
-     | `NEXT_PUBLIC_STRAPI_URL` | `https://<cms domain>` |
+     | `STRAPI_URL` | `http://${{cms.RAILWAY_PRIVATE_DOMAIN}}:1337` (private network, runtime only) |
+     | `NEXT_PUBLIC_STRAPI_URL` | `https://<cms domain>` (images, and what `next build` fetches through) |
      | `NEXT_PUBLIC_SITE_URL` | `https://<frontend domain>` |
      | `REVALIDATE_SECRET` | same as the cms |
      | `SUBSCRIBE_SECRET` | same as the cms |

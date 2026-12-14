@@ -3,11 +3,11 @@ WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci
 COPY . .
-# railway passes service vars in as build args
-ARG STRAPI_URL
+# railway passes service vars in as build args. the build fetches strapi through the public url,
+# STRAPI_URL (the private one) is only read at runtime
 ARG NEXT_PUBLIC_STRAPI_URL
 ARG NEXT_PUBLIC_SITE_URL
-ENV STRAPI_URL=$STRAPI_URL NEXT_PUBLIC_STRAPI_URL=$NEXT_PUBLIC_STRAPI_URL NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
+ENV NEXT_PUBLIC_STRAPI_URL=$NEXT_PUBLIC_STRAPI_URL NEXT_PUBLIC_SITE_URL=$NEXT_PUBLIC_SITE_URL
 ENV NEXT_TELEMETRY_DISABLED=1
 RUN npm run build
 

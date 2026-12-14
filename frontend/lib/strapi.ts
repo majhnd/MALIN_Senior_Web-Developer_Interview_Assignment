@@ -2,7 +2,15 @@ import 'server-only';
 import qs from 'qs';
 import type { Global, HomePage, NavLink, SectionKey, Site, StoredNavLink } from './types';
 
-const STRAPI_URL = (process.env.STRAPI_URL || 'http://localhost:1337').replace(/\/$/, '');
+// STRAPI_URL can be the private address (cms.railway.internal), which doesn't exist while the docker
+// image builds, so the build fetches through the public one instead
+export function strapiBaseUrl(env: Record<string, string | undefined> = process.env): string {
+  const building = env.NEXT_PHASE === 'phase-production-build';
+  const url = (building && env.NEXT_PUBLIC_STRAPI_URL) || env.STRAPI_URL || 'http://localhost:1337';
+  return url.replace(/\/$/, '');
+}
+
+const STRAPI_URL = strapiBaseUrl();
 export const MEDIA_URL = (process.env.NEXT_PUBLIC_STRAPI_URL || STRAPI_URL).replace(/\/$/, '');
 
 // every cached strapi fetch has this tag, /api/revalidate clears it
